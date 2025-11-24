@@ -117,8 +117,12 @@ Simple counters containing `aircraft_count` (Integer). Used for "Total Aircraft 
 **1. Detect Active Spoofing Events:**
 ```sql
 SELECT "lat_error", "lon_error" FROM "integrity_check" WHERE "is_spoofed" = 1 AND time > now() - 1h
-
+```
+**2. Compare Altitude (Unit Converted):**
+```sql
 SELECT mean("alt_baro_ft") AS "Local", mean("baro_alt_m") * 3.28084 AS "Global_Converted" FROM "readsb" WHERE time > now() - 30m GROUP BY time(1m)
-
+```
+**3. Analyze Receiver Range vs. Signal Strength:**
+```sql
 SELECT mean("signal_db") FROM "local_performance" WHERE "strong_signals" > 5
 ```
