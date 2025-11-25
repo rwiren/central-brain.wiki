@@ -9,7 +9,7 @@ To achieve a **3D Fix** (Lat, Lon, Alt), you need 4 receivers that surround the 
 *Fig 1: The "Truth Box" configuration around Helsinki-Vantaa.*
 
 <p align="center">
-  <a href="https://htmlpreview.github.io/?https://github.com/rwiren/central-brain/blob/main/tools/mlat_network_map.html" target="_blank">
+  <a href="https://rwiren.github.io/central-brain/mlat_network_map.html" target="_blank">
     <b>🔍 Open Interactive Full-Screen Map</b>
   </a>
 </p>
