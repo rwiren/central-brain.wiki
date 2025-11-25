@@ -1,39 +1,44 @@
-# Hardware Setup Guide
+# ⚙️ Hardware Setup Guide: Two-Node Architecture
 
-This page details the specific components and best practices for building and maintaining the host hardware for the Central Brain project.
+This project uses a distributed **"Sensor & Brain"** topology to isolate sensitive RF reception and timing from heavy processing loads (InfluxDB, Grafana, Spoof Detection).
 
-## 1. Host Hardware Specifications (Bill of Materials)
+## 🔭 Node 1: The Sensor (Raspberry Pi 4)
 
-The Central Brain is designed to run on a modern Raspberry Pi for performance and efficiency.
+This node is dedicated to radio signal acquisition and precision timing. It acts as the primary data source for the Central Brain.
 
-* **Primary Host:** Raspberry Pi 4 or 5 (4GB RAM minimum recommended).
-* **Storage:** High-speed NVMe SSD (via M.2 adapter/HAT) for running containers and handling high-volume InfluxDB writes.
-* **Cooling:** Active cooling (fan/heatsink) is required for sustained performance, especially when logging to an NVMe drive and running the SDR receiver simultaneously.
-
-## 2. ADS-B Reception (SDR) Components
-
-| Component | Model/Spec | Purpose |
+| Component | Model/Spec | Role/Function |
 | :--- | :--- | :--- |
-| SDR Dongle | RTL-SDR (1090MHz optimized) | Receives raw 1090MHz ADS-B radio signals. |
-| ADS-B Filter | 1090MHz Bandpass Filter | Reduces out-of-band noise (4G/5G/Wi-Fi) common in urban environments. |
-| Antenna | 1090MHz Vertical Antenna | Standard antenna for omnidirectional reception. |
+| **Primary Host** | **Raspberry Pi 4** | Dedicated RF Signal Capture and serving local data via HTTP. |
+| **RF Decoder** | RTL-SDR V3 Dongle | Receives and decodes raw 1090MHz ADS-B signals. |
+| **Antenna** | 1090MHz Antenna + Filter | Captures and cleans the radio signal before decoding. |
+| **Timing Module** | u-blox ZED-F9P (RTK) | Provides the **PPS (Pulse Per Second)** signal for high-precision timing required for MLAT/TDoA synchronization. |
 
-## 3. Precision Timing Module (The "Heartbeat")
+**Function:** Decodes 1090MHz RF signals into the Beast binary format and serves the processed data stream to Node 2.
 
-To enable high-accuracy TDoA (Time Difference of Arrival) calculations for spoofing detection, nanosecond-level clock synchronization is required. This module provides the necessary atomic clock precision.
+***
+
+## 🧠 Node 2: The Central Brain (Raspberry Pi 5)
+
+This node handles data aggregation, heavy analytics, and the user interface.
+
+| Component | Model/Spec | Role/Function |
+| :--- | :--- | :--- |
+| **Primary Host** | **Raspberry Pi 5 (16GB RAM)** | Main engine for containers, large-scale processing, and visualization. |
+| **Storage** | 1TB NVMe SSD | High-speed, persistent storage for **InfluxDB** (time-series database) and container runtime. |
+| **Function** | **Data Ingestion:** Ingests the raw stream from Node 1. |
+| **Function** | **Logic Layer:** Runs the **Spoof Detector**, **System Observer**, and core analytics containers. |
+| **Function** | **Visualization:** Hosts **InfluxDB**, **Grafana**, and the **OAuth2 Handler** for OpenSky API access. |
+
+***
+
+## 3. Precision Timing Module Details
+
+This module is mounted on the RPi 4 (Sensor Node) and is vital for potential MLAT calculations and accurate timestamping.
 
 | Component | Model | Purpose |
 | :--- | :--- | :--- |
-| **GNSS Receiver** | simpleRTK2B (u-blox ZED-F9P) | Provides L1/L2 Multi-band GPS reception and nanosecond-perfect **PPS (Pulse Per Second)** signal to the Raspberry Pi. |
-| **Interface** | ArduSimple RPi Adapter | Connects the F9P directly to the Pi's GPIO UART/PPS pins, avoiding USB jitter. |
-| **Antenna** | Helical Multiband (IP67) | High-gain active antenna for reliable satellite lock even in urban canyons. |
+| **GNSS Receiver** | simpleRTK2B (u-blox ZED-F9P) | Provides L1/L2 Multi-band GPS reception and nanosecond-perfect **PPS** signal. |
+| **Interface** | ArduSimple RPi Adapter | Connects the F9P directly to the RPi's GPIO **avoiding USB jitter**. |
+| **Antenna** | Helical Multiband (IP67) | High-gain active antenna for reliable satellite lock. |
 
-**Why this matters:** For Time Difference of Arrival (TDoA) calculations, all sensors must have synchronized clocks. The ZED-F9P allows us to timestamp every ADS-B packet with atomic clock precision.
-
-## 4. Environmental Notes
-
-### Antenna Placement
-The 1090MHz signal is line-of-sight. For optimal reception, the antenna must be placed as high as possible with an unobstructed view of the horizon.
-
-### Thermal Management
-Active cooling is critical. The SDR dongle, the Raspberry Pi CPU, and the NVMe controller generate significant heat. Monitoring the CPU temperature via the `system-observer` container is mandatory.
+**TDoA Importance:** For Time Difference of Arrival (TDoA) calculations, all sensors must have synchronized clocks. The ZED-F9P provides the atomic clock reference.
