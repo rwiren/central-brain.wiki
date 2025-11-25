@@ -47,3 +47,9 @@ With 4 stations, we calculate the geometric altitude independently.
 
 ![Fig 3: The 3D Fix](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mlat_concept_03_3d_fix.png)
 *Fig 3: Four stations create intersecting 3D cones, locking the position in 3D space without trusting the aircraft's data.*
+
+
+## 🚀 Try It Yourself
+Want to visualize this geometry? We have built an interactive tool that lets you test your own receiver locations and see the "Truth Box" they create.
+
+👉 **[Launch the Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
