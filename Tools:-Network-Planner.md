@@ -34,3 +34,16 @@ If you prefer to run this locally on your own machine:
 
 * **File:** [`tools/mlat_planner.py`](https://github.com/rwiren/central-brain/blob/main/tools/mlat_planner.py)
 * **Requirements:** `pip install folium`
+
+---
+
+## 🧮 3D Solver Engine
+Want to verify the math? This interactive notebook runs the actual **Levenberg-Marquardt** physics engine used in the Central Brain. It simulates clock jitter and proves the "Core 4" geometry can achieve a 3D lock.
+
+---
+
+<p align="left">
+  <a href="https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_solver.ipynb" target="_blank">
+    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Solver In Colab">
+  </a>
+</p>
