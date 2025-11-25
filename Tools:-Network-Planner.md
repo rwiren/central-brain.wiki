@@ -21,6 +21,10 @@ Do you want to test your own receiver locations? You can run our planning tool d
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_planner.ipynb)
 
+<a href="https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_planner.ipynb" target="_blank">
+  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab">
+</a>
+
 ---
 
 ### Source Code
