@@ -4,9 +4,16 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 
 ### 1. Hardware Build Guide
 
-Details on component selection, assembly, and configuration for the Central Brain host hardware, split between the RPi 4 Sensor Node and the RPi 5 Central Brain.
-
+* Component Selection & Assembly
+* Architecture: RPi 4 Sensor Node vs RPi 5 Central Brain
 * **[Complete Hardware Setup Guide](Hardware-Setup)**
+
+---
+
+#### ⏱️ Precision Timing Module (The "Heartbeat")
+Status: 🟢 On Order (Nov 2025)
+
+To enable the high-precision MLAT calculations required for the "Central Brain," we are upgrading the primary Anchor Node with RTK-grade GNSS hardware. This bypasses standard USB latency issues.
 
 ---
 
