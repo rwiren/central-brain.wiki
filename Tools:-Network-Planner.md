@@ -33,7 +33,7 @@ Do you want to test your own receiver locations? You can run our planning tool d
 If you prefer to run this locally on your own machine:
 
 * **File:** [`tools/mlat_planner.py`](https://github.com/rwiren/central-brain/blob/main/tools/mlat_planner.py)
-* **Requirements:** `pip install folium`
+* **Requirements:** `pip install folium numpy scipy`
 
 ---
 
