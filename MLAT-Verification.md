@@ -50,6 +50,6 @@ With 4 stations, we calculate the geometric altitude independently.
 
 
 ## 🚀 Try It Yourself
-Want to visualize this geometry? We have built an interactive tool that lets you test your own receiver locations and see the "Truth Box" they create.
+Want to visualize this geometry? I´ve built an interactive tool that lets you test your own receiver locations and see the "Truth Box" they create.
 
 👉 **[Launch the Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
