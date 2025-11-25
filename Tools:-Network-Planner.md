@@ -37,13 +37,34 @@ If you prefer to run this locally on your own machine:
 
 ---
 
-## 🧮 3D Solver Engine
-Want to verify the math? This interactive notebook runs the actual **Levenberg-Marquardt** physics engine used in the Central Brain. It simulates clock jitter and proves the "Core 4" geometry can achieve a 3D lock.
-
 ---
+
+## 🧮 3D Solver Engine
+
+Want to verify the math? This interactive notebook runs the actual **Levenberg-Marquardt** physics engine used in the Central Brain. It simulates clock jitter (hardware noise) and proves the "Core 4" geometry can achieve a valid 3D lock.
 
 <p align="left">
   <a href="https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_solver.ipynb" target="_blank">
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Solver In Colab">
   </a>
 </p>
+
+### Source Code
+* **File:** [`tools/mlat_solver.py`](https://github.com/rwiren/central-brain/blob/main/tools/mlat_solver.py)
+* **Requirements:** `pip install numpy scipy`
+
+### Sample Output
+<details>
+<summary><b>🔻 Click to view successful simulation log</b></summary>
+
+```text
+📡 Core-4 Solver | Center: 60.2458, 24.8881
+
+✈️  SIMULATION TARGET:  (60.3, 24.95, 9144.0)
+⏱️  INPUTS (ns):        [107313  38318  72291  61197]
+----------------------------------------
+🎯 CALCULATED POS:     (60.3000, 24.9500, 9139.8m) ✅
+📉 RESIDUAL COST:      0.00000
+📏 ERROR:              Horiz: 2.8m | Vert: 4.2m
+
+🟢 STATUS: 3D LOCK CONFIRMED (PHYSICS MATCH)
