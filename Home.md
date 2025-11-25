@@ -2,15 +2,16 @@
 
 Welcome to the technical documentation for the **Secure Skies / Central Brain** project. This wiki contains detailed reference materials, mathematical theory, and hardware guides that complement the main repository.
 
-## 📚 Documentation Sections
+### 1. Hardware Build Guide
 
-### 1. [Hardware Build Guide](Hardware-Setup)
-* **Bill of Materials:** RPi 4 vs RPi 5 specs.
-* **Antenna Placement:** Optimizing for 1090MHz reception at EFHK.
-* **Thermal Management:** Cooling the NVMe and SDR.
+Details on component selection, assembly, and configuration for the Central Brain host hardware, split between the RPi 4 Sensor Node and the RPi 5 Central Brain.
 
-### ⏱️ Precision Timing Module (The "Heartbeat")
-**Status:** 📦 On Order (Nov 2025)
+* **[Complete Hardware Setup Guide](Hardware-Setup)**
+
+---
+
+#### ⏱️ Precision Timing Module (The "Heartbeat")
+Status: 🟢 On Order (Nov 2025)
 
 To enable the high-precision MLAT calculations required for the "Central Brain," we are upgrading the primary Anchor Node with RTK-grade GNSS hardware. This bypasses standard USB latency issues.
 
