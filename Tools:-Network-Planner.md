@@ -5,7 +5,7 @@ Planning a 3D MLAT network requires precise geometry. We have created a Python t
 ## The Goal
 To achieve a **3D Fix** (Lat, Lon, Alt), you need 4 receivers that surround the area of interest (e.g., the airport).
 
-![Helsinki Core 4 Geometry](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mlat_network_map.png)
+![Helsinki Core 4 Geometry](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mlat_network_map.jpg)
 *Fig 1: The "Truth Box" configuration around Helsinki-Vantaa.*
 
 ---
