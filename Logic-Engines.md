@@ -1,4 +1,4 @@
-his section details the analytical methods used by the spoof-detector and physics-guard services to validate the integrity and credibility of aircraft state vectors.
+This section details the analytical methods used by the spoof-detector and physics-guard services to validate the integrity and credibility of aircraft state vectors.
 
 🔬 Spoofing Detection: Geodesic Distance Check
 The primary method for identifying false position reports is comparing the locally received position against a trusted global source (OpenSky Network).
