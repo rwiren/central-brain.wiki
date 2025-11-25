@@ -1,0 +1,30 @@
+# Network Planning Tool
+
+Planning a 3D MLAT network requires precise geometry. We have created a Python tool that allows you to input your receiver locations and visualize the "Service Volume" (Polygon) and "Truth Box" geometry.
+
+## The Goal
+To achieve a **3D Fix** (Lat, Lon, Alt), you need 4 receivers that surround the area of interest (e.g., the airport).
+
+![Helsinki Core 4 Geometry](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mlat_network_map.png)
+*Fig 1: The "Truth Box" configuration around Helsinki-Vantaa.*
+
+---
+
+## 🛠️ Build Your Own Network
+Do you want to test your own receiver locations? You can run our planning tool directly in your browser using Google Colab. No installation required.
+
+### Instructions:
+1. Click the **"Open in Colab"** button below.
+2. In the code, look for the section marked `# CONFIGURATION`.
+3. Change the `coords` to match your own receiver locations.
+4. Press the **Play** button (▶️) to generate your map.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_planner.ipynb)
+
+---
+
+### Source Code
+If you prefer to run this locally on your own machine:
+
+* **File:** [`tools/mlat_planner.py`](https://github.com/rwiren/central-brain/blob/main/tools/mlat_planner.py)
+* **Requirements:** `pip install folium`
