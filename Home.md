@@ -27,6 +27,7 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 ### 5. [MLAT / TDoA](MLAT-Verification)
 * **Concept:** Time Difference of Arrival explained.
 * **Synchronization:** How we sync clocks between nodes.
+* **[MLAT Concept explanation](https://github.com/rwiren/central-brain/wiki/MLAT-Verification)**
 
 ---
 
