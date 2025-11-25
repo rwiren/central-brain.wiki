@@ -58,13 +58,15 @@ Want to verify the math? This interactive notebook runs the actual **Levenberg-M
 <summary><b>🔻 Click to view successful simulation log</b></summary>
 
 ```text
-📡 Core-4 Solver | Center: 60.2458, 24.8881
+📡 Loading Core-4 Configuration: ['RX1', 'RX2', 'RX3', 'RX4']
 
-✈️  SIMULATION TARGET:  (60.3, 24.95, 9144.0)
-⏱️  INPUTS (ns):        [107313  38318  72291  61197]
-----------------------------------------
-🎯 CALCULATED POS:     (60.3000, 24.9500, 9139.8m) ✅
-📉 RESIDUAL COST:      0.00000
-📏 ERROR:              Horiz: 2.8m | Vert: 4.2m
+✈️  SIMULATION TARGET:  (60.3172, 24.9633, 9144.0)
+⏱️  Simulated TDoA Jitter: +/- 15ns
 
-🟢 STATUS: 3D LOCK CONFIRMED (PHYSICS MATCH)
+=== SOLVER DIAGNOSTICS ===
+🎯 POSITION (LLA):     (60.3171, 24.9634, 9129.5m)
+📉 RELIABILITY (Cost): 6.02e-37  <-- Close to zero means perfect intersection.
+📏 HORIZ. ERROR:       15.5m    <-- Positional accuracy on the map.
+📏 VERTICAL ERROR:     14.5m    <-- Altitude accuracy (Z-axis stability).
+
+🟢 STATUS: 3D LOCK CONFIRMED (READY FOR LIVE DATA)
