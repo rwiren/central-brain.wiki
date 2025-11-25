@@ -33,5 +33,4 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 ---
 
 ### 🆘 Troubleshooting
-* [Common SDR Errors](Troubleshooting#sdr-errors)
-* [OpenSky API Limits](Troubleshooting#opensky-limits)
+TBA
