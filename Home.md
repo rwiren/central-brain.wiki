@@ -37,7 +37,7 @@ For TDoA (Time Difference of Arrival) to detect spoofing, we need all clocks syn
 * **Panel Explanations:** How to interpret the "Signal Noise Floor" vs "Active Targets".
 * **JSON Models:** Importable dashboard configurations.
 * **Alerting Rules:** How visual thresholds (Green/Red) are triggered.
-* **[Command Center Configuration](Grafana-Dashboards)** <-- NEW
+* **[Command Center Configuration](Grafana-Dashboards)** 
 
 ### 5. [MLAT / TDoA](MLAT-Verification)
 * **Concept:** Time Difference of Arrival explained.
