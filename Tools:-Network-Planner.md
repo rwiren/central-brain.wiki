@@ -42,7 +42,7 @@ If you prefer to run this locally on your own machine:
 Want to verify the math? This interactive notebook runs the actual **Levenberg-Marquardt** physics engine used in the Central Brain. It simulates clock jitter (hardware noise) and proves the "Core 4" geometry can achieve a valid 3D lock.
 
 <p align="left">
-  <a href="https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_solver.ipynb" target="_blank">
+  <a href="https://colab.research.google.com/github/rwiren/central-brain/blob/main/tools/mlat_physics_engine.ipynb" target="_blank">
     <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Solver In Colab">
   </a>
 </p>
