@@ -28,6 +28,7 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 * **Concept:** Time Difference of Arrival explained.
 * **Synchronization:** How we sync clocks between nodes.
 * **[MLAT Concept explanation](https://github.com/rwiren/central-brain/wiki/MLAT-Verification)**
+* **[Cool :-) Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
 
 ---
 
