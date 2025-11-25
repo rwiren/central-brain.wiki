@@ -37,8 +37,6 @@ If you prefer to run this locally on your own machine:
 
 ---
 
----
-
 ## 🧮 3D Solver Engine
 
 Want to verify the math? This interactive notebook runs the actual **Levenberg-Marquardt** physics engine used in the Central Brain. It simulates clock jitter (hardware noise) and proves the "Core 4" geometry can achieve a valid 3D lock.
@@ -70,3 +68,6 @@ Want to verify the math? This interactive notebook runs the actual **Levenberg-M
 📏 VERTICAL ERROR:     14.5m    <-- Altitude accuracy (Z-axis stability).
 
 🟢 STATUS: 3D LOCK CONFIRMED (READY FOR LIVE DATA)
+```
+
+Note on Variability: The error values and calculated position will change slightly each time the notebook is executed. This is intentional. The solver adds a random $\pm 15\text{ns}$ timing jitter (noise) to the simulated signal, proving that the MLAT engine is robust and stable enough to overcome real-world hardware imperfections.
