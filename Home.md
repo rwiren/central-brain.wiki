@@ -10,20 +10,6 @@ Details on component selection, assembly, and configuration for the Central Brai
 
 ---
 
-#### ⏱️ Precision Timing Module (The "Heartbeat")
-Status: 🟢 On Order (Nov 2025)
-
-To enable the high-precision MLAT calculations required for the "Central Brain," we are upgrading the primary Anchor Node with RTK-grade GNSS hardware. This bypasses standard USB latency issues.
-
-| Component | Model | Purpose |
-| :--- | :--- | :--- |
-| **GNSS Receiver** | **simpleRTK2B Budget** (u-blox ZED-F9P) | Provides L1/L2 Multi-band GPS reception and nanosecond-perfect **PPS (Pulse Per Second)** signal to the Raspberry Pi. |
-| **Interface** | **ArduSimple RPi Adapter** | Connects the F9P directly to the Pi's GPIO UART/PPS pins, avoiding USB jitter. |
-| **Antenna** | **Helical Multiband (IP67)** | High-gain active antenna for reliable satellite lock even in urban canyons. |
-
-**Why this matters:**
-For TDoA (Time Difference of Arrival) to detect spoofing, we need all clocks synchronized. The ZED-F9P allows us to timestamp every ADS-B packet with atomic clock precision.
-
 ### 2. [Deep Logic & Theory](Logic-Engines)
 * **Spoofing Detection:** The math behind Euclidean distance checks.
 * **Physics Guard:** Mach number calculations and vertical rate limits.
