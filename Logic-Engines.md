@@ -5,9 +5,7 @@ The primary method for identifying false position reports is comparing the local
 
 Goal: Determine if the aircraft seen by the local receiver is in the same location as the globally confirmed aircraft.
 
-Method: The operational system uses the Geodesic (Haversine) Formula to calculate the true shortest distance between two Lat/Lon points on the surface of the Earth.
-
-Alert Trigger: An alert is generated if the Geodesic distance between the local position and the truth position exceeds a configurable threshold (DIST_THRESHOLD_KM, typically 2.0 km).
+Method: The operational system uses the Geodesic (Haversine) Formula to calculate the true shortest distance between two Lat/Lon points on the Earth's surface. * Alert Trigger: An alert is generated if the Geodesic distance between the local position and the truth position exceeds a configurable threshold (DIST_THRESHOLD_KM, typically 2.0 km).
 
 ⏱️ Data Integrity: TDoA Context
 Purpose: Ensuring data is valid for advanced correlation and future TDoA (Time Difference of Arrival) security checks.
@@ -26,15 +24,11 @@ Check: The reported Ground Speed (gs_knots) is converted to Mach number based on
 
 Vertical Rate Limit: Commercial aircraft cannot ascend or descend too quickly without breaking up.
 
-Check: The reported Vertical Rate (v_rate_fpm) is checked against hard limits (e.g., 5,000 feet per minute). Exceeding this limit triggers a VSI_EXCEEDED alert.
+Check: The reported Vertical Rate (v_rate_fpm) is checked against hard limits (e.g., 5,000 feet per minute).
 
 📐 Runway Geofencing
 This module defines safe and restricted polygonal zones around critical infrastructure to detect unauthorized low-altitude flights or spoofed approaches.
 
-Goal: Ensure aircraft only appear on approach/departure paths when they are correctly aligned and within regulatory altitude.
+Goal: Define safety perimeters around critical infrastructure (Helsinki-Vantaa EFHK runways).
 
-Detection: An alert is triggered if:
-
-An aircraft reports a position inside a restricted zone (e.g., a Terminal Area Safety Zone) below a minimum altitude (e.g., 500 feet AGL).
-
-An aircraft on final approach is not correctly aligned with the runway's magnetic heading.
+Detection: An alert is triggered if an aircraft violates a pre-defined safety polygon or heading/altitude rule for the runway.
