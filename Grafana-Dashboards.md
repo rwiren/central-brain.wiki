@@ -9,7 +9,9 @@ The **Central Brain Command Center** provides immediate situational awareness by
 The HUD row is the primary status monitor, segmented into **System Health** (hardware telemetry) and **Airspace Metrics** (ADS-B signal processing).
 
 ### 🛠 System Health Monitoring (Historical Charts)
-This section visualizes the `system_stats` measurement pushed by the custom Python `system-observer` service running on each node. It allows for filtering health data by specific device (e.g., `host: Central-Brain` or `host: RPi4-Sensor`).
+This section visualizes the `system_stats` measurement pushed by the custom Python `system-observer` service. It allows for filtering health data by specific device (e.g., `host: Central-Brain` or `host: RPi4-Sensor`).
+
+> **Implementation Status:** Currently, these metrics are active for the Central Brain (RPi 5). Deployment of the `system-observer` module to the distributed RPi 4 Sensor Nodes is scheduled for the next release.
 
 * **CPU Temp:** Tracks the thermal load of the device's processor to prevent throttling.
 * **CPU Usage:** Monitors the aggregate processing load to detect potential resource saturation or hung processes.
@@ -42,6 +44,6 @@ This section aggregates real-time flight tracking data from the `readsb` decoder
 ### 🔮 Roadmap & Future Modules
 The following visualizations are currently in development and will be integrated into the dashboard in upcoming releases:
 
-* **GPS Spoofing Heatmap:** A geospatial layer comparing the reported ADS-B positions against the local ArduSimple GNSS time-of-flight calculations to visualize potential spoofing vectors.
-* **Network Threat Monitor:** Integration of **Suricata** and **Wazuh** logs to display a real-time counter of network intrusion attempts against the sensor nodes.
+* **GPS Spoofing Heatmap:** A geospatial layer comparing the reported ADS-B positions against the local **simpleRTK2B (u-blox ZED-F9P)** GNSS time-of-flight calculations to visualize potential spoofing vectors.
+* **Network Threat Monitor:** Integration of **Suricata**, **Wazuh**, and **Arkime** logs (indexed via **OpenSearch**) to display a real-time counter of network intrusion attempts and full packet capture analysis for the sensor nodes.
 * **Signal Coverage Drift:** A long-term trend analysis panel to detect degradation in antenna performance or environmental interference over weeks/months.
