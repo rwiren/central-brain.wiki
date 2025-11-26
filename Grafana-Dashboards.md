@@ -2,7 +2,7 @@
 
 The **Central Brain Command Center** provides immediate situational awareness by distinguishing between valid tracked targets ("Quality Data") and raw signal noise ("Raw Volume"). It aggregates data from distributed sensor nodes (RPi 4) and the central processing unit (RPi 5) into a unified view.
 
-![Command Center Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/command-center-dashboard-3.jpg?raw=true)
+![Command Center Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/command-center-dashboard-4.jpg?raw=true)
 
 ## 1. Heads-Up Display (HUD)
 
