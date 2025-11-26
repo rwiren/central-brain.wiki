@@ -11,8 +11,6 @@ The HUD row is the primary status monitor, segmented into **System Health** (har
 ### 🛠 System Health Monitoring (Historical Charts)
 This section visualizes the `system_stats` measurement pushed by the custom Python `system-observer` service. It allows for filtering health data by specific device (e.g., `host: Central-Brain` or `host: RPi4-Sensor`).
 
-> **Implementation Status:** Currently, these metrics are active for the Central Brain (RPi 5). Deployment of the `system-observer` module to the distributed RPi 4 Sensor Nodes is scheduled for the next release.
-
 * **CPU Temp:** Tracks the thermal load of the device's processor to prevent throttling.
 * **CPU Usage:** Monitors the aggregate processing load to detect potential resource saturation or hung processes.
 * **RAM Usage:** Tracks memory utilization to identify potential memory leaks or OOM (Out of Memory) risks over time.
