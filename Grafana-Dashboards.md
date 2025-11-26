@@ -2,18 +2,29 @@
 
 The **Central Brain Command Center** is designed for high-contrast, at-a-glance situational awareness. It separates "Quality Data" (tracked targets) from "Raw Volume" (signal rate) to provide a clear picture of the airspace and hardware health.
 
-![Command Center Dashboard](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/command-center-dashboard-3.jpg)
+![Command Center Dashboard](assets/command-center-dashboard-3.jpg)
 
 ## 1. Heads-Up Display (HUD)
 
-The top row provides immediate system status metrics.
+The HUD row is segmented into System Health monitoring (historical charts) and Airspace Metrics (real-time Stat panels).
 
-### ✈️ Aircraft Seen (Last 15m)
-**What it shows:** The total number of *unique* aircraft detected within the reception range over the last 15 minutes.
-* **Why 15m?** This provides a "Traffic Volume" metric rather than just a momentary snapshot, allowing you to gauge airspace density even if signals are intermittent.
-* **Logic:** It counts unique `icao24` tags that have reported an Altitude. We use Altitude instead of Latitude because Mode-S frames often broadcast altitude before a GPS lock is established.
+### 🛠️ System Health Monitoring (Historical Charts)
 
-**InfluxQL Query:**
+This section tracks host stability and resource usage, using **Time series** visualization for historical trending:
+
+* **CPU Temp:** Charts the RPi's thermal load (scaled 20°C to 80°C).
+* **CPU Usage:** Tracks processing load (scaled 0% to 100%).
+* **RAM Usage:** Tracks memory utilization (scaled 0% to 100%).
+* **Disk Usage:** Tracks storage consumption (scaled 0% to 100%).
+* **System | Uptime:** Displays host stability as a large **Stat** number (e.g., 3.45 days).
+
+### ✈️ Airspace Metrics (Stat Panels)
+
+* **Aircraft Seen (Last 15m)**
+    **What it shows:** The total number of *unique* aircraft detected within the reception range over the last 15 minutes.
+    * **Logic:** It counts unique `icao24` tags that have reported an Altitude.
+
+**InfluxQL Query (Active Aircraft Count):**
 ```sql
 SELECT count("c") FROM (
   SELECT last("alt_baro_ft") as "c" 
