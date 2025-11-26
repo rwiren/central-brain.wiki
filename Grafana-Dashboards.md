@@ -2,7 +2,7 @@
 
 The **Central Brain Command Center** is designed for high-contrast, at-a-glance situational awareness. It separates "Quality Data" (tracked targets) from "Raw Volume" (signal rate) to provide a clear picture of the airspace and hardware health.
 
-![Command Center Dashboard](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/command-center-dashboard.jpg)
+![Command Center Dashboard](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/command-center-dashboard2.jpg)
 
 ## 1. Heads-Up Display (HUD)
 
