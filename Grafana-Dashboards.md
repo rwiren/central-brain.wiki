@@ -2,6 +2,8 @@
 
 The **Central Brain Command Center** provides immediate situational awareness by distinguishing between valid tracked targets ("Quality Data") and raw signal noise ("Raw Volume"). It aggregates data from distributed sensor nodes (RPi 4) and the central processing unit (RPi 5) into a unified view.
 
+![Command Center Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/command-center-dashboard-3.jpg?raw=true)
+
 ## 1. Heads-Up Display (HUD)
 
 The HUD row is the primary status monitor, segmented into **System Health** (hardware telemetry) and **Airspace Metrics** (ADS-B signal processing).
@@ -34,3 +36,12 @@ This section aggregates real-time flight tracking data from the `readsb` decoder
 * **OpenSky Count:** Represents the volume of aircraft visible via the OpenSky Network API (Network Traffic) compared to local reception coverage.
 
 * **Total Alert Count:** Linked to the `watchdog` container. This increments whenever the logic engine detects an anomaly, such as a spoofed GPS signal or an aircraft violating a geofenced zone.
+
+---
+
+### 🔮 Roadmap & Future Modules
+The following visualizations are currently in development and will be integrated into the dashboard in upcoming releases:
+
+* **GPS Spoofing Heatmap:** A geospatial layer comparing the reported ADS-B positions against the local ArduSimple GNSS time-of-flight calculations to visualize potential spoofing vectors.
+* **Network Threat Monitor:** Integration of **Suricata** and **Wazuh** logs to display a real-time counter of network intrusion attempts against the sensor nodes.
+* **Signal Coverage Drift:** A long-term trend analysis panel to detect degradation in antenna performance or environmental interference over weeks/months.
