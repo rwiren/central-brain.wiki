@@ -4,6 +4,10 @@ The `central-brain` project utilizes **Grafana** sitting on top of **InfluxDB** 
 
 To prevent operator information overload, the visualization strategy follows a strict **"Two-Tier" Architecture**, separating *Operational Status* (C2) from *Engineering Diagnostics*.
 
+> **🕒 Standard Operating Procedure:**
+> These dashboards are optimized for a **15-minute** time window to highlight immediate tactical trends and rapid signal changes.
+> *Note: Wiki screenshots may depict a 1-hour window solely for demonstration purposes to visualize longer-term data stability.*
+
 ---
 
 ## 1. 🦅 Central Command (C2) Dashboard
@@ -42,6 +46,16 @@ Monitors the signal quality of the 1090MHz band.
     SELECT mean("Sig") FROM "aircraft" WHERE $timeFilter GROUP BY time($__interval) fill(linear)
     ```
 * **Analysis:** A rising noise floor (e.g., RSSI moving from -20dB to -5dB) without a corresponding increase in message rate suggests wideband jamming or nearby RF interference (e.g., 4G/5G towers).
+
+### 🔮 Roadmap: Planned Expansions
+The following modules are in development to populate the remaining screen real estate on the Central Dashboard:
+
+1.  **MLAT Sync Status:**
+    * **Goal:** Visualize the synchronization health of the Multilateration cluster.
+    * **Implementation:** A status panel tracking the number of synchronized peers from `mlat-client`. If peers drop to 0, the system loses the ability to passively track non-ADS-B targets.
+2.  **Local Weather Overlay (METAR):**
+    * **Goal:** Aviation context.
+    * **Implementation:** Fetching live METAR/TAF data for the nearest airport (e.g., EFHK/Vantaa) to correlate reduced radar range with heavy precipitation or fog conditions.
 
 ---
 
