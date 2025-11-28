@@ -1,47 +1,59 @@
-# Command Center Dashboard
+# 📊 Grafana Dashboards
 
-The **Central Brain Command Center** provides immediate situational awareness by distinguishing between valid tracked targets ("Quality Data") and raw signal noise ("Raw Volume"). It aggregates data from distributed sensor nodes (RPi 4) and the central processing unit (RPi 5) into a unified view.
+## Visualization Strategy: The Two-Tier Architecture
 
-![Command Center Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/command-center-dashboard-4.jpg?raw=true)
+To prevent information overload and separate *Operational Status* from *Engineering Telemetry*, the visualization layer is split into two distinct dashboards.
 
-## 1. Heads-Up Display (HUD)
+### 1. Central Command (C2)
+**Purpose:** High-level situational awareness and security monitoring.
+**Target Audience:** Operator / Security Analyst.
 
-The HUD row is the primary status monitor, segmented into **System Health** (hardware telemetry) and **Airspace Metrics** (ADS-B signal processing).
+> "Is the airspace secure, and is the system running?"
 
-### 🛠 System Health Monitoring (Historical Charts)
-This section visualizes the `system_stats` measurement pushed by the custom Python `system-observer` service. It allows for filtering health data by specific device (e.g., `host: Central-Brain` or `host: RPi4-Sensor`).
-
-* **CPU Temp:** Tracks the thermal load of the device's processor to prevent throttling.
-* **CPU Usage:** Monitors the aggregate processing load to detect potential resource saturation or hung processes.
-* **RAM Usage:** Tracks memory utilization to identify potential memory leaks or OOM (Out of Memory) risks over time.
-* **Disk Usage:** Monitors storage consumption on the root partition, critical for preventing log-fill crashes.
-* **System | Uptime:** Displays the continuous runtime of the host operating system since the last reboot.
-
-### ✈️ Airspace Metrics (Stat Panels)
-This section aggregates real-time flight tracking data from the `readsb` decoder.
-
-* **Aircraft Seen (Last 15m):** Displays the total number of *unique* verified aircraft detected within reception range.
-    * **Logic:** To avoid counting thousands of raw position updates as separate "aircraft," this panel uses a nested InfluxQL query. It first selects the *last known altitude* for every `icao24` hex code, and then counts those distinct tags. This effectively filters out noise and ghost signals that lack valid altitude telemetry.
-    ```sql
-    SELECT count("c") FROM (
-        SELECT last("alt_baro_ft") as "c"
-        FROM "local_aircraft_state"
-        WHERE time > now() - 15m
-        GROUP BY "icao24"
-    )
-    ```
-
-* **Message Rate:** The "heartbeat" of the SDR (Software Defined Radio). This tracks the raw volume of ADS-B Mode-S messages received per second (`msg/s`). A sudden drop to 0 indicates a hardware failure (USB/Antenna disconnect).
-
-* **OpenSky Count:** Represents the volume of aircraft visible via the OpenSky Network API (Network Traffic) compared to local reception coverage.
-
-* **Total Alert Count:** Linked to the `watchdog` container. This increments whenever the logic engine detects an anomaly, such as a spoofed GPS signal or an aircraft violating a geofenced zone.
+**Key Modules:**
+* **Live Air Traffic Map:** Real-time plotting of local ADS-B traffic.
+* **GPS Integrity Status:** A "Go/No-Go" indicator for spoofing or jamming detection.
+* **Capture Efficiency:** A calculated ratio comparing local reception against the OpenSky Network (detects blind spots).
+* **Max Radar Range:** Live calculation of the furthest tracked target (e.g., >200km).
+* **Signal Strength:** Monitoring of RF "Strong Signals" to detect nearby interference.
 
 ---
 
-### 🔮 Roadmap & Future Modules
-The following visualizations are currently in development and will be integrated into the dashboard in upcoming releases:
+### 2. Infrastructure & Diagnostics
+**Purpose:** Hardware health, signal physics, and debugging.
+**Target Audience:** Engineer / Sysadmin.
 
-* **GPS Spoofing Heatmap:** A geospatial layer comparing the reported ADS-B positions against the local **simpleRTK2B (u-blox ZED-F9P)** GNSS time-of-flight calculations to visualize potential spoofing vectors.
-* **Network Threat Monitor:** Integration of **Suricata**, **Wazuh**, and **Arkime** logs (indexed via **OpenSearch**) to display a real-time counter of network intrusion attempts and full packet capture analysis for the sensor nodes.
-* **Signal Coverage Drift:** A long-term trend analysis panel to detect degradation in antenna performance or environmental interference over weeks/months.
+> "Why is the system degraded?"
+
+**Key Modules:**
+* **Systematic Drift Analysis:** Graphs comparing Local GPS vs. OpenSky Network reported positions to calculate drift error in meters.
+* **The Integrity Monitor:** Raw satellite telemetry (Satellite Count, HDOP/VDOP error estimates).
+* **Hardware Telemetry:** RPi4/RPi5 CPU thermal throttling, RAM usage, and disk I/O.
+* **Receiver Performance:** Detailed signal noise floor (dB) and message rate processing.
+
+---
+
+## 🛰 Feature Spotlight: GPS Integrity Monitoring
+
+The system continuously monitors the GNSS receiver state to detect Jamming (Signal Loss) or Spoofing (Position Drift).
+
+The dashboard below captures a real-world test event showing the transition between three critical hardware states:
+
+![GPS Integrity State Transitions](https://github.com/rwiren/central-brain/blob/main/assets/gps_fix_status.jpg)
+
+### State Definitions:
+
+#### 🟩 3D Fix (Secure)
+* **Condition:** Receiver is locked on >4 satellites with good geometry.
+* **System Behavior:** Spoofing detection is **Active**. The system compares local coordinates against ADS-B data and calculates error margins in meters.
+* **Data Source:** High-precision data from `gps_detailed` table.
+
+#### 🟥 No Fix (Jammed/Disconnected)
+* **Condition:** Complete loss of GNSS signal or hardware disconnect.
+* **System Behavior:** Immediate **Critical Alert**. This indicates either a hardware failure or an active jamming attack on the L1 frequency.
+* **Data Source:** `gps_tpv` status = 0.
+
+#### 🟨 2D Fix (Degraded)
+* **Condition:** System is tracking <4 satellites (e.g., window obstruction or weak signal).
+* **System Behavior:** Integrity checks are paused (downgraded), but position data is still logged.
+* **Technical Note:** In this state, the U-Blox chipset stops calculating precise error statistics (EPX/EPY) to save bandwidth. The dashboard automatically falls back to monitoring `uSat` (Satellite Count) and `gps_data` (Basic Error) to maintain a valid trend line without data gaps.
