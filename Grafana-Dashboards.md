@@ -135,3 +135,29 @@ This container manages the Software Defined Radio (SDR) hardware and data ingest
 
 * **Function:** Demodulates 1090MHz RF signals from the USB receiver.
 * **Optimization:** Configured with adaptive gain control to maximize range without introducing noise floor distortion, feeding the "Signal Strength" and "Message Rate" panels in the Central dashboard.
+
+# 🌍 Geospatial Data Assets
+
+The system hosts a local GeoJSON gazetteer to provide airport context on the Grafana Command Center maps. This ensures critical landmark data is available even in offline/air-gapped scenarios.
+
+### Local Airport Database
+**Endpoint:** `http://<central-brain-ip>:3000/public/gazetteer/airports.geojson`
+**Format:** Standard GeoJSON (`FeatureCollection`)
+
+This file contains the precise coordinates and metadata for major global airports, including the primary operating base **EFHK (Helsinki-Vantaa)**.
+
+#### Sample Entry (EFHK):
+```json
+{
+  "type": "Feature",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [ 24.968208, 60.318716 ]
+  },
+  "properties": {
+    "name": "Helsinki Vantaa",
+    "gps_code": "EFHK",
+    "iata_code": "HEL",
+    "wikipedia": "[http://en.wikipedia.org/wiki/Helsinki-Vantaa_Airport](http://en.wikipedia.org/wiki/Helsinki-Vantaa_Airport)"
+  }
+}
