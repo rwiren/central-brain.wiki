@@ -29,6 +29,10 @@ A calculated performance metric that determines how "blind" the local sensor is 
     * **> 100% (Purple): "Hyper-Local" Event.** The local sensor is detecting low-altitude drones or aircraft (e.g., helicopters, GA) that the global network cannot see due to horizon limitations.
     * **< 10% (Red): Critical Failure.** Indicates antenna obstruction, coaxial cable loss, or severe gain mismatch.
 
+* **Status Indicators:**
+    * **> 100% (Purple): Local Superiority.** The local sensor is receiving ADS-B messages from low-altitude General Aviation (GA) aircraft, (e.g., helicopters or larger drones) or airport ground traffic that are below the horizon for distant network receivers.
+    * **< 10% (Red): Reception Failure.** The local sensor is missing the vast majority of traffic confirmed by the network, indicating antenna obstruction, cable faults, or incorrect gain settings.
+
 #### **B. GPS Integrity Status**
 A binary security indicator derived from the backend `spoof-detector` container (`watchdog.py`).
 * **Green (Secure):** Local GNSS coordinates match OpenSky multilateration data within a tight tolerance (<100m).
