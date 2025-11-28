@@ -1,6 +1,8 @@
 # 📊 System Visualization & Logic Architecture
 
-The `central-brain` project utilizes **Grafana** sitting on top of **InfluxDB** to visualize real-time sensor fusion data from the BalenaOS fleet. To prevent operator information overload, the visualization strategy follows a **"Two-Tier" Architecture**, strictly separating *Operational Status* from *Engineering Diagnostics*.
+The `central-brain` project utilizes **Grafana** sitting on top of **InfluxDB** to visualize real-time sensor fusion data from the distributed BalenaOS fleet.
+
+To prevent operator information overload, the visualization strategy follows a strict **"Two-Tier" Architecture**, separating *Operational Status* (C2) from *Engineering Diagnostics*.
 
 ---
 
@@ -13,32 +15,33 @@ The `central-brain` project utilizes **Grafana** sitting on top of **InfluxDB** 
 
 ![Central Command Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/central_dahboard.jpg?raw=true)
 
-### 🧠 Key Panels & Logic Engines
+### 🧠 Logic Deep Dive: Key Panels
 
 #### **A. Capture Efficiency Gauge**
 A calculated performance metric that determines how "blind" the local sensor is compared to the global truth.
 * **The Logic:** It compares the count of unique aircraft UUIDs (`icao24`) detected by the local SDR against the count reported by the OpenSky Network for the same geographic bounding box.
-* **Grafana Intelligence:**
-    * Uses a **Math Expression** to handle division by zero (if network is down).
-    * **> 100% (Purple):** "Hyper-Local" Event. The local sensor is detecting low-altitude drones or aircraft that the global network cannot see (below their horizon).
-    * **< 10% (Red):** Critical Failure. Indicates antenna obstruction, cable loss, or severe gain mismatch.
+* **The Smart Query:** Uses Grafana Expressions/Transformations to handle "Division by Zero" (if the network is down) and aligns time windows between the two asynchronous data streams.
+* **Status Indicators:**
+    * **> 100% (Purple): "Hyper-Local" Event.** The local sensor is detecting low-altitude drones or aircraft (e.g., helicopters, GA) that the global network cannot see due to horizon limitations.
+    * **< 10% (Red): Critical Failure.** Indicates antenna obstruction, coaxial cable loss, or severe gain mismatch.
 
 #### **B. GPS Integrity Status**
-A binary security indicator derived from the backend `spoof-detector` container.
+A binary security indicator derived from the backend `spoof-detector` container (`watchdog.py`).
 * **Green (Secure):** Local GNSS coordinates match OpenSky multilateration data within a tight tolerance (<100m).
-* **Red (Spoofed):** Systematic drift >200m detected across multiple targets. This indicates a potential localized GPS spoofing attack shifting the sensor's perceived reality.
+* **Red (Spoofed):** Systematic drift >2.0km detected across multiple targets. This indicates a potential localized GPS spoofing attack shifting the sensor's perceived reality.
 
 #### **C. Max Radar Range**
-A dynamic calculation of the effective surveillance horizon.
-* **Query Logic:** Queries the `readsb` or `flight_ops` table for the maximum distance of any currently tracked object.
-    ```sql
-    SELECT max("distance_km") FROM "flight_ops" WHERE $timeFilter GROUP BY time(1m) fill(0)
-    ```
-* **Tactical Value:** Sudden drops in max range (e.g., from 300km to 50km) at night are normal (atmospheric ducting), but drops during the day indicate jamming or antenna failure.
+A dynamic calculation of the effective surveillance horizon based on real physics.
+* **Data Source:** Queries the `readsb` table (`cpr_local_range` field) or `flight_ops` for the maximum distance of any currently tracked object.
+* **Tactical Value:** Sudden drops in max range (e.g., from 300km to 50km) *at night* are normal (atmospheric ducting), but drops *during the day* indicate jamming or antenna hardware failure.
 
-### 🔮 Roadmap: C2 Enhancements
-* **NIDS Integration:** Correlate GPS signal loss with Suricata logs to detect WiFi de-auth attacks (common in multi-vector drone jamming).
-* **Signal Heatmap:** A polar plot visualizing the antenna's gain pattern to identify physical blind spots (buildings/terrain).
+#### **D. Signal Strength (RF Noise Floor)**
+Monitors the signal quality of the 1090MHz band.
+* **Query Logic:** Aggregates live signal levels from the `aircraft` table.
+    ```sql
+    SELECT mean("Sig") FROM "aircraft" WHERE $timeFilter GROUP BY time($__interval) fill(linear)
+    ```
+* **Analysis:** A rising noise floor (e.g., RSSI moving from -20dB to -5dB) without a corresponding increase in message rate suggests wideband jamming or nearby RF interference (e.g., 4G/5G towers).
 
 ---
 
@@ -51,57 +54,66 @@ A dynamic calculation of the effective surveillance horizon.
 
 ### 🛰 Feature Spotlight: Adaptive GPS Integrity Monitoring
 
-The system features a **Self-Healing Visualization Logic** that adapts to hardware degradation. It monitors the U-Blox chipset state and automatically switches data sources to prevent "No Data" gaps during signal fades.
+The system features a **Self-Healing Visualization Logic** designed to handle the variable nature of GNSS reception. It monitors the U-Blox chipset state and automatically switches data sources/queries to prevent "No Data" gaps during signal fades.
+
+The dashboard below captures a real-world test event showing the transition between three critical hardware states:
 
 ![GPS Integrity State Transitions](https://github.com/rwiren/central-brain/blob/main/assets/gps_fix_status.jpg?raw=true)
 
 #### 🟩 State 1: 3D Fix (Secure)
 * **Condition:** Receiver is locked on **>6 satellites** with strong geometry.
+* **System Behavior:** Spoofing detection is **Active**. The system compares local coordinates against ADS-B data and calculates error margins in meters.
 * **Data Source:** High-precision error estimates (`epx`, `epy`) from the `gps_detailed` table.
-* **Logic:** The system calculates the exact error margin in meters.
-    * *Query Strategy:* Uses `fill(previous)` to maintain solid trend lines even if the hardware update rate fluctuates.
+* **Smart Query:** Uses `fill(previous)` to maintain solid trend lines even if the hardware update rate fluctuates.
 
 #### 🟥 State 2: No Fix (Jammed/Disconnected)
 * **Condition:** Complete loss of GNSS signal (L1 frequency) or USB disconnect.
-* **Data Source:** `gps_tpv` status code = 0.
-* **Logic:** This triggers a critical **"Deadman Switch" Alert**. If the container cannot communicate with `/dev/ttyACM0`, the dashboard immediately flags a hardware failure or active jamming event.
+* **System Behavior:** Immediate **Critical Alert**.
+* **Logic:** This acts as a "Deadman Switch." If the container cannot communicate with the hardware path `/dev/ttyACM0`, the dashboard flags a hardware failure or active jamming event.
 
 #### 🟨 State 3: 2D Fix (Degraded)
 * **Condition:** System is tracking <4 satellites (e.g., window obstruction, multipath interference, or weak signal).
-* **The Problem:** In this state, U-Blox chipsets often stop calculating precise error statistics to save bandwidth, causing standard dashboards to show "No Data."
-* **The Solution:** The dashboard uses a **Fallback Query** to monitor **Raw Satellite Count** (`uSat`) and **Basic Error** (`eph`) from the `gps_data` table. This ensures the operator still has visibility into the *degradation* rather than seeing a blank screen.
+* **The Problem:** In this state, U-Blox chipsets often stop calculating precise error statistics (EPX/EPY) to save bandwidth, causing standard dashboards to show "No Data."
+* **The Solution:** The dashboard automatically falls back to monitoring **Raw Satellite Count** (`uSat`) and **Basic Error** (`eph`) from the `gps_data` table. This ensures the operator still has visibility into the *degradation* rather than seeing a blank screen.
 
-### 📉 Key Diagnostic Panels
+### 📉 Advanced Diagnostic Panels
 
-#### **A. Systematic Drift Analysis**
+#### **A. Systematic Drift Analysis (Vector Spoofing)**
 Three synchronized graphs (Lat, Lon, Alt) plotting the delta between the *Local Sensor* and *OpenSky Network*.
-* **Normal:** Lines hover near 0.
-* **Attack:** Lines diverge sharply in one direction (vector spoofing).
+* **Normal:** Lines hover near 0 meters with minor oscillation.
+* **Attack Vector:** If lines diverge sharply in one direction (e.g., Latitude drifting North while Longitude stays stable), it indicates a "Smart Spoofing" attack moving the sensor virtually.
 
-#### **B. RF Signal Noise Floor**
-Monitors the `rssi` (Received Signal Strength Indicator) of the 1090MHz band.
-* **Query Logic:** Queries the `aircraft` table for live signal levels.
-    ```sql
-    SELECT mean("Sig") FROM "aircraft" WHERE $timeFilter GROUP BY time($__interval) fill(linear)
-    ```
-* **Analysis:** A rising noise floor suggests wideband jamming or nearby RF interference (e.g., cell towers).
+#### **B. Hardware Telemetry**
+Monitors the physical health of the compute nodes (RPi4 Sensor & RPi5 Brain).
+* **Thermal Throttling:** Alerts if CPU temperature exceeds 80°C.
+* **Resource Exhaustion:** Monitors RAM usage and Disk I/O to prevent buffer overflows during high-traffic events.
 
 ---
 
 ## ⚙️ Backend Logic Engines
 
-The visual layer is powered by a microservices architecture running on **BalenaOS**.
+The visual layer is powered by a distributed microservices architecture running on **BalenaOS**.
 
-### 1. `spoof-detector` (Custom Python Service)
-This is the analytical "Brain" of the operation.
-* **Input:** Subscribes to local MQTT ADS-B stream + OpenSky REST API.
-* **Algorithm:** Performs a Haversine distance calculation between the *reported* position of an aircraft (via ADS-B) and the *calculated* position (via Time-Difference-of-Arrival from OpenSky).
-* **Trigger:** If the spatial delta exceeds the threshold (e.g., >200m) for >30 seconds, it writes a `spoof_alarm` tag to InfluxDB.
+### 1. `spoof-detector` (Container: `spoof-detector`)
+**Source File:** `watchdog.py`
+This is the analytical "Brain" of the operation. It performs real-time data validation by cross-referencing local sensors against global datasets.
 
-### 2. `watchdog` (Reliability Service)
-* **Function:** Monitors the health of the USB bus and Docker containers.
-* **Logic:** If the GPS receiver serial buffer (`/dev/ttyACM0`) returns 0 bytes for >60 seconds, the watchdog assumes a driver crash or USB bus lockup. It issues a `balena-engine restart` command to the specific container or reboots the Host OS to restore surveillance capabilities automatically.
+* **Input:** Polls **InfluxDB** every 15 seconds to fetch:
+    1.  **Truth Data:** `global_aircraft_state` (derived from OpenSky Network API).
+    2.  **Local Data:** `aircraft` (derived from the local `readsb` receiver).
+* **Algorithm:**
+    * Matches aircraft by ICAO hex code.
+    * Calculates the **Haversine Distance** (Great Circle) between the *Local Report* and the *Network Report*.
+* **Trigger:** If the spatial delta exceeds **2.0 km**, it logs a critical alert ("GPS SPOOFING DETECTED") and publishes a JSON payload to the local **MQTT** broker (`aviation/alerts`).
 
-### 3. `adsb-feeders` (Data Ingestion)
-* **Function:** Wraps `readsb` and `dump1090-fa` to demodulate 1090MHz RF signals.
-* **Optimization:** Configured with adaptive gain control to maximize range without introducing noise floor distortion, feeding the "Signal Strength" panels in the Central dashboard.
+### 2. `telegraf-agent` (Container: `telegraf-agent` on RPi4)
+**Role:** The Hardware Messenger.
+* **Function:** Connects directly to the U-Blox GPS via `gpsd` and the raw `readsb` socket on the Sensor Node.
+* **Intelligence:** Configured to push metrics over the local network to the remote InfluxDB instance on the Central Brain (RPi5). It handles the parsing of NMEA streams into structured time-series data.
+
+### 3. `adsb-feeders` (Container: `adsb-feeders`)
+**Source:** `readsb` / `dump1090-fa`
+This container manages the Software Defined Radio (SDR) hardware and data ingestion pipeline.
+
+* **Function:** Demodulates 1090MHz RF signals from the USB receiver.
+* **Optimization:** Configured with adaptive gain control to maximize range without introducing noise floor distortion, feeding the "Signal Strength" and "Message Rate" panels in the Central dashboard.
