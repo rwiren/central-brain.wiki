@@ -11,7 +11,7 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 ---
 
 #### ⏱️ Precision Timing Module (The "Heartbeat")
-Status: 🟢 On Order (Nov 2025)
+Status: 🟢 Arrived :-)
 
 To enable the high-precision MLAT calculations required for the "Central Brain," we are upgrading the primary Anchor Node with RTK-grade GNSS hardware. This bypasses standard USB latency issues.
 
