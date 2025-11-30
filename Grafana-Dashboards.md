@@ -17,7 +17,7 @@ To prevent operator information overload, the visualization strategy follows a s
 
 > **Operational Question:** "Is the airspace secure, and is the sensor grid trustworthy?"
 
-![Central Command Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/central_dahboard.jpg?raw=true)
+![Central Command Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/central_dashboard_2025-11-30.jpg?raw=true)
 
 ### 🧠 Logic Deep Dive: Key Panels
 
