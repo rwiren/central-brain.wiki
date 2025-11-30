@@ -32,7 +32,7 @@ Grafana: The "GPS Drift" graph spikes to ~100km and turns red.
 
 Logs: The Security Alerts table populates with the specific drift distance.
 
-2. 🚀 Physics Integrity Tester (Kinematics)
+## 2. 🚀 Physics Integrity Tester (Kinematics)
 Script: tools/physics_test.py
 
 This tool simulates a Kinematic Anomaly to verify that the physics-guard engine correctly identifies physically impossible aerial maneuvers (e.g., erroneous data or synthetic injection).
