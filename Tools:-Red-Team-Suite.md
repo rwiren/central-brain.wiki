@@ -33,6 +33,8 @@ Grafana: The "GPS Drift" graph spikes to ~100km and turns red.
 Logs: The Security Alerts table populates with the specific drift distance.
 
 
+---
+
 
 ## 2. 🚀 Physics Integrity Tester (Kinematics)
 Script: tools/physics_test.py
