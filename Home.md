@@ -32,7 +32,7 @@ To enable the high-precision MLAT calculations required for the "Central Brain,"
 * **JSON Models:** Importable dashboard configurations.
 * **Alerting Rules:** How visual thresholds (Green/Red) are triggered.
 * **[Command Center Configuration](Grafana-Dashboards)**
-* **[Spoof Simulator tool](Tools:-Spoof-Simulator)** 
+* **[Spoof Simulator tool](https://github.com/rwiren/central-brain/wiki/Tools:-Spoof-Simulator)** 
 
 ### 5. [MLAT / TDoA](MLAT-Verification)
 * **Concept:** Time Difference of Arrival explained.
