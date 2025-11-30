@@ -11,7 +11,7 @@ The **Red Team Suite** is a collection of Python utilities designed to validate 
 
 This tool performs a **Database Injection Attack** to simulate a GNSS spoofing event where the local receiver is "moved" to a false location while the global network reports the true location.
 
-> **🛡️ Alert Validation:** The critical red spike visible in the [System Visualization & Logic Architecture](https://github.com/rwiren/central-brain/wiki/System-Visualization-&-Logic-Architecture) dashboard was generated using this tool.
+> **🛡️ Alert Validation:** The critical red spike visible in the [System Visualization & Logic Architecture](https://github.com/rwiren/central-brain/wiki/Grafana-Dashboards) dashboard was generated using this tool.
 
 ### ⚙️ How it Works
 1.  Connects to the Central Brain's InfluxDB (`readsb` database).
