@@ -2,7 +2,7 @@
 
 The **Spoof Simulator** (`tools/spoof_simulator.py`) is a "Red Team" utility designed to validate the integrity of the **Central Brain**'s security pipeline.
 
-> **🛡️ Simulation Note:** The critical alert state (red spike) visible in the [System Visualization & Logic Architecture](https://github.com/rwiren/central-brain/wiki/System-Visualization-&-Logic-Architecture) dashboard was generated using this tool. It injects synthetic, conflicting telemetry into the datastore to validate the watchdog's detection thresholds and end-to-end alert pipeline.
+> **🛡️ Simulation Note:** The critical alert state (red spike) visible in the [System Visualization & Logic Architecture](https://github.com/rwiren/central-brain/wiki/Grafana-Dashboards) dashboard was generated using this tool. It injects synthetic, conflicting telemetry into the datastore to validate the watchdog's detection thresholds and end-to-end alert pipeline.
 
 ## 🎯 Purpose
 In a real-world scenario, GPS spoofing is rare and difficult to reproduce on demand. To ensure the `spoof-detector` service is actually watching and reacting correctly, we cannot wait for a hostile state actor to jam us. We must simulate the attack.
