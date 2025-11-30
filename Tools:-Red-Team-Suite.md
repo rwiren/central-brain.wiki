@@ -19,7 +19,7 @@ This tool performs a **Database Injection Attack** to simulate a GNSS spoofing e
 3.  Injects a **"Truth"** report for the same aircraft at **Tallinn (EETN)** (~85km away).
 4.  Forces the `spoof-detector` logic to calculate a massive drift delta (>2km), triggering the alarm.
 
-### 🚀 Usage
+### Usage
 ```bash
 # Run from your Client (Mac/PC)
 python3 tools/spoof_simulator.py
@@ -31,6 +31,8 @@ MQTT: aviation/alerts receives a GPS SPOOFING DETECTED payload.
 Grafana: The "GPS Drift" graph spikes to ~100km and turns red.
 
 Logs: The Security Alerts table populates with the specific drift distance.
+
+
 
 ## 2. 🚀 Physics Integrity Tester (Kinematics)
 Script: tools/physics_test.py
@@ -44,7 +46,7 @@ Accelerates the target from 400 kts to 2150 kts (Mach 3.25) over a 20-second int
 
 Simulates a stratospheric altitude of 60,000ft to ensure ground speed calculations are consistent.
 
-### 🚀 Usage
+### Usage
 ```bash
 # Run from your Client (Mac/PC)
 python3 tools/physics_test.py
