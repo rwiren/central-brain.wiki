@@ -29,13 +29,11 @@ To enable the high-precision MLAT calculations required for the "Central Brain,"
 * **Panel Explanations:** How to interpret the "Signal Noise Floor" vs "Active Targets".
 * **JSON Models:** Importable dashboard configurations.
 * **Alerting Rules:** How visual thresholds (Green/Red) are triggered.
-* **[Command Center Configuration](Grafana-Dashboards)**
 * **[Red Team Suite](https://github.com/rwiren/central-brain/wiki//Tools:-Red-Team-Suite)**
 
 ### 5. [MLAT / TDoA](MLAT-Verification)
 * **Concept:** Time Difference of Arrival explained.
 * **Synchronization:** How we sync clocks between nodes.
-* **[MLAT Concept explanation](https://github.com/rwiren/central-brain/wiki/MLAT-Verification)**
 * **[Cool :-) Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
 
 ---
