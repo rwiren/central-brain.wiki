@@ -2,7 +2,7 @@
 
 Welcome to the technical documentation for the **Secure Skies / Central Brain** project. This wiki contains detailed reference materials, mathematical theory, and hardware guides that complement the main repository.
 
-### 1. Hardware Build Guide
+### 1. [Hardware Build Guide](Hardware-Setup)
 
 * Component Selection & Assembly
 * Architecture: RPi 4 Sensor Node vs RPi 5 Central Brain
