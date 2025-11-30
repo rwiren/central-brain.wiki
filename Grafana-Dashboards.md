@@ -13,53 +13,45 @@ To prevent operator information overload, the visualization strategy follows a s
 ## 1. 🦅 Central Command (C2) Dashboard
 **Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
 **Target Audience:** Security Analyst / Operator.
-**Design Philosophy:** "Heads-Up Display" (HUD). High contrast, large metrics, minimal noise.
+**Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
 
 > **Operational Question:** "Is the airspace secure, and is the sensor grid trustworthy?"
 
-![Central Command Dashboard](https://github.com/rwiren/central-brain/blob/main/assets/central_dashboard_2025-11-30.jpg?raw=true)
+[![Central Command Dashboard v0.9](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_2025-11-30.jpg)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_2025-11-30.jpg)
+*> **Click the image above to view full size.** (Snapshot: v0.9.0-beta / 2025-11-30)*
 
-### 🧠 Logic Deep Dive: Key Panels
+### 🧠 Logic Deep Dive: Key Quadrants
 
-#### **A. Capture Efficiency Gauge**
-A calculated performance metric that determines how "blind" the local sensor is compared to the global truth.
-* **The Logic:** It compares the count of unique aircraft UUIDs (`icao24`) detected by the local SDR against the count reported by the OpenSky Network for the same geographic bounding box.
-* **The Smart Query:** Uses Grafana Expressions/Transformations to handle "Division by Zero" (if the network is down) and aligns time windows between the two asynchronous data streams.
+#### **A. Live Air Traffic Map (Top Left)**
+The geospatial core of the system.
+* **Data Source:** Local `readsb` receiver + OpenSky Network correlation.
+* **Visualization:** Dark-mode Leaflet map plotting real-time aircraft positions.
+* **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
+
+#### **B. System Health & Telemetry (Top Right)**
+A "Traffic Light" status monitor for the distributed hardware fleet.
+* **Architecture:** Push-based telemetry using `Telegraf`.
+    * **Central-Brain:** The RPi5 Server (Local).
+    * **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
 * **Status Indicators:**
-    * **> 100% (Purple): "Hyper-Local" Event.** The local sensor is detecting low-altitude drones or aircraft (e.g., helicopters, GA) that the global network cannot see due to horizon limitations.
-    * **< 10% (Red): Critical Failure.** Indicates antenna obstruction, coaxial cable loss, or severe gain mismatch.
+    * **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
+    * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
 
-* **Status Indicators:**
-    * **> 100% (Purple): Local Superiority.** The local sensor is receiving ADS-B messages from low-altitude General Aviation (GA) aircraft, (e.g., helicopters or larger drones) or airport ground traffic that are below the horizon for distant network receivers.
-    * **< 10% (Red): Reception Failure.** The local sensor is missing the vast majority of traffic confirmed by the network, indicating antenna obstruction, cable faults, or incorrect gain settings.
+#### **C. Live Runway Logic (FIDS) (Center Band)**
+A dynamic Flight Information Display System powered by the `runway-tracker` service.
+* **The Logic:** The backend calculates vector, altitude, and speed relative to the specific geofence of EFHK (Helsinki Vantaa) runways.
+* **Visualization:**
+    * **Event Icons:** 🛬 (`landing`) vs 🛫 (`takeoff`).
+    * **Runway Coloring:** Distinct colors for Runway 15 (Arrivals) vs Runway 22R (Departures).
+    * **Value:** Instant situational awareness of airport operations without needing to interpret raw map dots.
 
-#### **B. GPS Integrity Status**
-A binary security indicator derived from the backend `spoof-detector` container (`watchdog.py`).
-* **Green (Secure):** Local GNSS coordinates match OpenSky multilateration data within a tight tolerance (<100m).
-* **Red (Spoofed):** Systematic drift >2.0km detected across multiple targets. This indicates a potential localized GPS spoofing attack shifting the sensor's perceived reality.
-
-#### **C. Max Radar Range**
-A dynamic calculation of the effective surveillance horizon based on real physics.
-* **Data Source:** Queries the `readsb` table (`cpr_local_range` field) or `flight_ops` for the maximum distance of any currently tracked object.
-* **Tactical Value:** Sudden drops in max range (e.g., from 300km to 50km) *at night* are normal (atmospheric ducting), but drops *during the day* indicate jamming or antenna hardware failure.
-
-#### **D. Signal Strength (RF Noise Floor)**
-Monitors the signal quality of the 1090MHz band.
-* **Query Logic:** Aggregates live signal levels from the `aircraft` table.
-    ```sql
-    SELECT mean("Sig") FROM "aircraft" WHERE $timeFilter GROUP BY time($__interval) fill(linear)
-    ```
-* **Analysis:** A rising noise floor (e.g., RSSI moving from -20dB to -5dB) without a corresponding increase in message rate suggests wideband jamming or nearby RF interference (e.g., 4G/5G towers).
-
-### 🔮 Roadmap: Planned Expansions
-The following modules are in development to populate the remaining screen real estate on the Central Dashboard:
-
-1.  **MLAT Sync Status:**
-    * **Goal:** Visualize the synchronization health of the Multilateration cluster.
-    * **Implementation:** A status panel tracking the number of synchronized peers from `mlat-client`. If peers drop to 0, the system loses the ability to passively track non-ADS-B targets.
-2.  **Local Weather Overlay (METAR):**
-    * **Goal:** Aviation context.
-    * **Implementation:** Fetching live METAR/TAF data for the nearest airport (e.g., EFHK/Vantaa) to correlate reduced radar range with heavy precipitation or fog conditions.
+#### **D. Security & Spoof Detection (Bottom)**
+The "Red Team" defense layer powered by the `spoof-detector` container (`watchdog.py`).
+* **The Logic:** Compares **Local Sensor Data** against **Global Truth Data** (OpenSky/FR24) every 15 seconds.
+* **Graph:** Plots the "Drift Distance" (Delta in km).
+    * **Green Line (Flat):** Normal operation. Local sensor matches global truth.
+    * **Red Spike/Fill:** **GPS Spoofing Detected.** The graph fills red when the drift exceeds **2.0 km**, visually screaming "Danger" to the operator.
+* **Alert Log:** A tabular history of specific ICAO tags that triggered security rules.
 
 ---
 
@@ -94,18 +86,6 @@ The dashboard below captures a real-world test event showing the transition betw
 * **The Problem:** In this state, U-Blox chipsets often stop calculating precise error statistics (EPX/EPY) to save bandwidth, causing standard dashboards to show "No Data."
 * **The Solution:** The dashboard automatically falls back to monitoring **Raw Satellite Count** (`uSat`) and **Basic Error** (`eph`) from the `gps_data` table. This ensures the operator still has visibility into the *degradation* rather than seeing a blank screen.
 
-### 📉 Advanced Diagnostic Panels
-
-#### **A. Systematic Drift Analysis (Vector Spoofing)**
-Three synchronized graphs (Lat, Lon, Alt) plotting the delta between the *Local Sensor* and *OpenSky Network*.
-* **Normal:** Lines hover near 0 meters with minor oscillation.
-* **Attack Vector:** If lines diverge sharply in one direction (e.g., Latitude drifting North while Longitude stays stable), it indicates a "Smart Spoofing" attack moving the sensor virtually.
-
-#### **B. Hardware Telemetry**
-Monitors the physical health of the compute nodes (RPi4 Sensor & RPi5 Brain).
-* **Thermal Throttling:** Alerts if CPU temperature exceeds 80°C.
-* **Resource Exhaustion:** Monitors RAM usage and Disk I/O to prevent buffer overflows during high-traffic events.
-
 ---
 
 ## ⚙️ Backend Logic Engines
@@ -117,22 +97,21 @@ The visual layer is powered by a distributed microservices architecture running 
 This is the analytical "Brain" of the operation. It performs real-time data validation by cross-referencing local sensors against global datasets.
 
 * **Input:** Polls **InfluxDB** every 15 seconds to fetch:
-    1.  **Truth Data:** `global_aircraft_state` (derived from OpenSky Network API).
+    1.  **Truth Data:** `global_aircraft_state` (derived from OpenSky Network/FR24 API).
     2.  **Local Data:** `aircraft` (derived from the local `readsb` receiver).
 * **Algorithm:**
     * Matches aircraft by ICAO hex code.
     * Calculates the **Haversine Distance** (Great Circle) between the *Local Report* and the *Network Report*.
-* **Trigger:** If the spatial delta exceeds **2.0 km**, it logs a critical alert ("GPS SPOOFING DETECTED") and publishes a JSON payload to the local **MQTT** broker (`aviation/alerts`).
+* **Trigger:** If the spatial delta exceeds **2.0 km**, it logs a critical alert ("GPS SPOOFING DETECTED") to InfluxDB (`security_alerts`) and publishes a JSON payload to the local **MQTT** broker (`aviation/alerts`).
 
-### 2. `telegraf-agent` (Container: `telegraf-agent` on RPi4)
-**Role:** The Hardware Messenger.
-* **Function:** Connects directly to the U-Blox GPS via `gpsd` and the raw `readsb` socket on the Sensor Node.
-* **Intelligence:** Configured to push metrics over the local network to the remote InfluxDB instance on the Central Brain (RPi5). It handles the parsing of NMEA streams into structured time-series data.
+### 2. `runway-tracker` (Container: `runway-tracker`)
+**Source File:** `src/main.py`
+* **Function:** Monitors aircraft vectors relative to airport geometry.
+* **Output:** Generates `runway_events` in InfluxDB, populating the FIDS table with simple, readable status updates (Landing/Takeoff).
 
 ### 3. `adsb-feeders` (Container: `adsb-feeders`)
 **Source:** `readsb` / `dump1090-fa`
 This container manages the Software Defined Radio (SDR) hardware and data ingestion pipeline.
-
 * **Function:** Demodulates 1090MHz RF signals from the USB receiver.
 * **Optimization:** Configured with adaptive gain control to maximize range without introducing noise floor distortion, feeding the "Signal Strength" and "Message Rate" panels in the Central dashboard.
 
@@ -145,19 +124,3 @@ The system hosts a local GeoJSON gazetteer to provide airport context on the Gra
 **Format:** Standard GeoJSON (`FeatureCollection`)
 
 This file contains the precise coordinates and metadata for major global airports, including the primary operating base **EFHK (Helsinki-Vantaa)**.
-
-#### Sample Entry (EFHK):
-```json
-{
-  "type": "Feature",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [ 24.968208, 60.318716 ]
-  },
-  "properties": {
-    "name": "Helsinki Vantaa",
-    "gps_code": "EFHK",
-    "iata_code": "HEL",
-    "wikipedia": "[http://en.wikipedia.org/wiki/Helsinki-Vantaa_Airport](http://en.wikipedia.org/wiki/Helsinki-Vantaa_Airport)"
-  }
-}
