@@ -24,8 +24,8 @@ The script is designed to run from your **Workstation/Laptop** (Client), injecti
 # ==========================================
 # CONFIGURATION
 # ==========================================
-# REPLACE THIS WITH YOUR RASPBERRY PI'S IP ADDRESS
-pi_ip = "192.168.1.134"  <-- Update this
+# REPLACE THIS WITH YOUR "CENTRAL RASPBERRY PI'S" IP ADDRESS
+pi_ip = "192.168.x.xxx"  <-- Update this
 
 INFLUX_PORT = 8086
 DB_NAME = 'readsb'
