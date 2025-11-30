@@ -12,7 +12,7 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 #### ⏱️ Precision Timing Module (The "Heartbeat")
 Status: 🟢 Arrived :-)
 
-To enable the high-precision MLAT calculations required for the "Central Brain," I´m upgrading the primary Sensor Node with RTK-grade GNSS hardware. This bypasses standard USB latency issues.
+To enable the high-precision MLAT calculations required for the "Central Brain," I´m upgrading the primary Sensor Node with RTK-grade GNSS hardware. Using PPS over gpio bypasses standard USB latency issues.
 
 ---
 
