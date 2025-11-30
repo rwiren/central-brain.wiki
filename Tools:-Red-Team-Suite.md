@@ -25,7 +25,7 @@ This tool performs a **Database Injection Attack** to simulate a GNSS spoofing e
 python3 tools/spoof_simulator.py
 ````
 
-✅ Verification
+### ✅ Verification
 MQTT: aviation/alerts receives a GPS SPOOFING DETECTED payload.
 
 Grafana: The "GPS Drift" graph spikes to ~100km and turns red.
@@ -37,25 +37,26 @@ Script: tools/physics_test.py
 
 This tool simulates a Kinematic Anomaly to verify that the physics-guard engine correctly identifies physically impossible aerial maneuvers (e.g., erroneous data or synthetic injection).
 
-⚙️ How it Works
+### ⚙️ How it Works
 Injects a synthetic target with callsign DARKSTAR (FAST01).
 
 Accelerates the target from 400 kts to 2150 kts (Mach 3.25) over a 20-second interval.
 
 Simulates a stratospheric altitude of 60,000ft to ensure ground speed calculations are consistent.
 
-🚀 Usage
-Bash
-
+### 🚀 Usage
+```bash
 # Run from your Client (Mac/PC)
 python3 tools/physics_test.py
-✅ Verification
+```
+
+### ✅ Verification
 Terminal Output:
 
-Plaintext
-
+```Plaintext
 [4/5] Target DARKSTAR | Speed: 2100 kts (Mach 3.17)
       >>> THIS SHOULD TRIGGER A PHYSICS ALERT! <<<
 MQTT: aviation/alerts receives a PHYSICS_VIOLATION_MACH payload.
+```
 
 Grafana: The "Physics Alerts" table logs the specific Mach number (e.g., 3.17) exceeding the 0.95 limit.
