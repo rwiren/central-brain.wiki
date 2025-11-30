@@ -6,7 +6,6 @@ Welcome to the technical documentation for the **Secure Skies / Central Brain** 
 
 * Component Selection & Assembly
 * Architecture: RPi 4 Sensor Node vs RPi 5 Central Brain
-* **[Complete Hardware Setup Guide](Hardware-Setup)**
 
 ---
 
