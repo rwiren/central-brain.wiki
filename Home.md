@@ -34,7 +34,7 @@ To enable the high-precision MLAT calculations for this setup, I´m upgrading th
 ### 5. [MLAT / TDoA](MLAT-Verification)
 * **Concept:** Time Difference of Arrival explained.
 * **Synchronization:** How we sync clocks between nodes.
-* **[Cool :-) Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
+* **[Cool :-) Network Planner Tools](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
 
 ---
 
