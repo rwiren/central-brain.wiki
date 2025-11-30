@@ -25,7 +25,6 @@ To enable the high-precision MLAT calculations required for the "Central Brain,"
 ### 3. [Data Schema Reference](Data-Schema)
 * **InfluxDB Structure:** Full breakdown of `local_aircraft_state` vs `global_aircraft_state`.
 * **Field Dictionaries:** Type definitions and unit conversions (Knots vs Meters/sec).
-* **[Full Data Schema](https://github.com/rwiren/central-brain/wiki/Data-Schema)**
 
 ### 4. [Dashboards & Visualization](Grafana-Dashboards)
 * **Panel Explanations:** How to interpret the "Signal Noise Floor" vs "Active Targets".
