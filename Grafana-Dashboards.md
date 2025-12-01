@@ -79,7 +79,6 @@ The "Red Team" defense layer powered by the `spoof-detector` container (`watchdo
     * **Red Spike/Fill:** **GPS Spoofing Detected.** The graph fills red when the drift exceeds **2.0 km**, visually screaming "Danger" to the operator.
 * **Alert Log:** A tabular history of specific ICAO tags that triggered security rules.
 
-* **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
 * **Physics Guard:** (Background) Validates that no aircraft violates kinematic laws (e.g., Mach > 0.95 speed breaches).
 
 **🛡️ Simulation Note:** The critical alert state (red spike) visible in the screenshot above was generated using the project's Red Team utility: `tools/spoof_simulator.py`. This tool injects synthetic, conflicting telemetry into the datastore to validate the watchdog's detection thresholds and end-to-end alert pipeline.
