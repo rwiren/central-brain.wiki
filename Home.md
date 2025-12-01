@@ -32,5 +32,5 @@ We authenticate our defenses by simulating attacks.
 ---
 
 ## 📐 Architecture Overview
-[![System Data Flow](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)]
+[![System Data Flow](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)
 (https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)
