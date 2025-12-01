@@ -2,7 +2,11 @@
 
 The `central-brain` project utilizes **Grafana** sitting on top of **InfluxDB** to visualize real-time sensor fusion data from the distributed BalenaOS fleet.
 
-To prevent operator information overload, the visualization strategy follows a strict **"Two-Tier" Architecture**, separating *Operational Status* (C2) from *Engineering Diagnostics*.
+To prevent operator information overload, the visualization strategy follows a strict **"Two-Tier" Architecture**, separating *Operational Status* from *Engineering Diagnostics*.
+
+### 🔗 Quick Navigation
+The dashboards features smart links to seamlessly switch contexts:
+* **Diagnostics / Central Button:** Located in the top-right toolbar, this instantly toggles between the two dashboards.
 
 > **🕒 Standard Operating Procedure:**
 > These dashboards are optimized for a **15-minute** time window to highlight immediate tactical trends and rapid signal changes.
