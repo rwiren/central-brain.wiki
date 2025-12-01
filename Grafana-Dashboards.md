@@ -6,7 +6,6 @@ To prevent operator information overload, the visualization strategy follows a s
 
 > **🕒 Standard Operating Procedure:**
 > These dashboards are optimized for a **15-minute** time window to highlight immediate tactical trends and rapid signal changes.
-> *Note: Wiki screenshots may depict a 1-hour window solely for demonstration purposes to visualize longer-term data stability.*
 
 ---
 
@@ -14,10 +13,25 @@ To prevent operator information overload, the visualization strategy follows a s
 
 The **Central Command Dashboard** is the primary interface for the ADS-B sensor network. It fuses real-time signal data with logic-derived events to provide a "Air Traffic Control" style view of the airspace.
 
+
 [![Central Command v1.4](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)
 *(Snapshot: v1.4.0 / 2025-12-01)*
 
 ---
+
+## 1. 🦅 Central Command (C2) Dashboard
+**Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
+**Target Audience:** Security Analyst / Operator.
+**Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
+
+### **A. 🌍 Live Air Traffic Map (Top Left)**
+The geospatial core of the system.
+* **Data Source:** Local `readsb` receiver + OpenSky Network correlation.
+* **Data Source:** Real-time `local_aircraft_state` from the RTL-SDR receiver.
+* **Visualization:** Dark-mode Leaflet map plotting real-time aircraft positions.
+* **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
+* **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
+
 
 ## ✈️ The Live Runway Panel (FIDS)
 This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
@@ -40,12 +54,7 @@ The system uses **Vector Mathematics** to assign a specific runway ID to each ev
 
 ---
 
-## 🌍 Live Traffic Map
-* **Data Source:** Real-time `local_aircraft_state` from the RTL-SDR receiver.
-* **Features:**
-    * **Dark Mode Geometry:** High-contrast overlay for night-ops visibility.
-    * **Live Trails:** Visualizes the approach path vectors.
-    * **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
+
 
 ## 🛡️ Security & Integrity
 * **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
@@ -57,21 +66,9 @@ The system uses **Vector Mathematics** to assign a specific runway ID to each ev
 * **Message Rate:** The "Pulse" of the RF environment (msg/sec).
 
 
-## 1. 🦅 Central Command (C2) Dashboard
-**Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
-**Target Audience:** Security Analyst / Operator.
-**Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
-
-> **Operational Question:** "Is the airspace secure, and is the sensor grid trustworthy?"
-
-
 ### 🧠 Logic Deep Dive: Key Quadrants
 
-#### **A. Live Air Traffic Map (Top Left)**
-The geospatial core of the system.
-* **Data Source:** Local `readsb` receiver + OpenSky Network correlation.
-* **Visualization:** Dark-mode Leaflet map plotting real-time aircraft positions.
-* **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
+
 
 #### **B. System Health & Telemetry (Top Right)**
 A "Traffic Light" status monitor for the distributed hardware fleet.
