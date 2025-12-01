@@ -17,8 +17,7 @@ The system runs Python-based microservices to analyze traffic in real-time.
 
 * **[Logic Engine: Spoofing and Physics](https://github.com/rwiren/central-brain/wiki/Logic-Engines)** - Logic behind Spoofing and Physics Detection.
 
-
-
+* **[MLAT-Verification](https://github.com/rwiren/central-brain/wiki/MLAT-Verification)** - Multilateration explained (2D / 3D).
 
 ---
 
