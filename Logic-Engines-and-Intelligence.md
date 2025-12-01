@@ -1,59 +1,58 @@
-# 🧠 Logic Engines & Intelligence
+# 🧠 Logic Engine: Runway Tracker
 
-The **Central Brain** is not just a passive database; it runs three concurrent Python microservices that analyze the ADS-B stream in real-time to extract intelligence and detect threats.
+**Service:** `runway-tracker`
+**Version:** v3.0.0 (Part of Release v1.4.0)
 
----
-
-## 1. Runway Tracker (The "ATC" Logic)
-**Service:** `runway-tracker` | **Version:** v2.7.2
-**Role:** Determines aircraft intent (Landing, Takeoff, Taxiing) relative to the airport.
-
-### 📐 Vector Logic (Runway Assignment)
-Unlike simple distance checks, the tracker uses the aircraft's **Magnetic Heading** to assign a specific Runway ID.
-
-| Heading Range | Assigned Runway | Logic |
-| :--- | :--- | :--- |
-| **120° - 180°** | **15** | Approaches from North-West, landing South-East. |
-| **190° - 250°** | **22** | Approaches from North-East, landing South-West. |
-| **300° - 360°** | **33** | Departures heading North. |
-| **010° - 070°** | **04** | Arrivals/Departures to North-East. |
-| *Other* | **?? / GND** | Crosswind leg or Taxiing. |
-
-### 🛡️ The "Ground Clamp"
-To prevent false "Landing" alerts while a plane is simply rolling to the gate, the system applies a physics filter:
-> **IF** Altitude < 100ft **AND** Speed < 60kts:
-> **THEN** Force state to **TAXIING** (Ignore Vertical Speed fluctuations).
-
-### 🌐 Global Data Fusion (Self-Healing)
-If the local ADS-B signal is incomplete (missing Squawk code or Callsign), the tracker performs a **"Deep Search"**:
-1.  Checks local cache memory.
-2.  Queries the `global_aircraft_state` table (populated by OpenSky/FR24) to find historical metadata for that specific aircraft frame (ICAO hex).
+The **Runway Tracker** is a Python-based microservice that acts as a virtual Air Traffic Controller. Instead of just plotting dots on a map, it analyzes the **physics** (Speed, Altitude, Vertical Rate) and **geometry** (Heading, Position) of every aircraft to determine its intent.
 
 ---
 
-## 2. Physics Guard (Kinematic Integrity)
-**Service:** `physics-guard` | **Version:** v0.9
-**Role:** Validates that target movement obeys the laws of physics.
+## 🧭 Vector Logic & Wind Alignment
+The core intelligence of the tracker is its ability to assign a specific **Runway ID** to an aircraft based on its magnetic heading.
 
-### Thresholds
-Any target violating these rules triggers a `PHYSICS_VIOLATION` alert to MQTT.
+The system uses a **±30° Cone of Tolerance** to lock a plane to a runway vector.
 
-* **Speed Limit:** **Mach 0.95** (approx 600-660 kts depending on altitude).
-    * *Purpose:* Detects synthetic targets injected with unrealistic speeds.
-* **Vertical Rate:** **±6000 fpm**.
-    * *Purpose:* Detects erroneous altitude decoding or aggressive military-style maneuvers not typical for civil traffic.
+[![Runway Alignment Logic (Click to enlarge)](assets/runway_alignment.png)](assets/runway_alignment.png?raw=true)
+
+### 🔢 Runway Assignment Table
+
+| Runway ID | Heading Range | Grafana Color | Usage |
+| :--- | :--- | :--- | :--- |
+| **15** | 120° - 180° | 🟣 Purple | Primary Arrivals (South Wind) |
+| **22** | 190° - 250° | 🟠 Orange | Primary Departures (West Wind) |
+| **04** | 010° - 070° | 🔵 Blue | Crosswind / Noise Abatement |
+| **33** | 300° - 360° | 🔴 Red | North Departures (Rare) |
+| **GND** | N/A | ⚪ Gray | Taxiing (Heading is irrelevant) |
 
 ---
 
-## 3. Spoof Detector (GPS Integrity)
-**Service:** `spoof-detector` | **Version:** v2.1
-**Role:** Compares Local Sensor data against Global "Truth" networks.
+## ⚡ Physics State Machine
+The tracker decides **what** the plane is doing by analyzing its kinematic state against specific thresholds.
 
-### The Drift Algorithm
-Every 15 seconds, the system compares the position of aircraft seen by **both** the local RTL-SDR and the OpenSky Network.
+### 1. The "Ground Clamp" (Taxiing)
+* **Purpose:** Prevents false "Landing" alerts when a plane is just rolling to the gate.
+* **Logic:** `IF Altitude < 100ft AND Speed < 60kts`
+* **Result:** Status forced to **TAXIING**.
 
-$$\Delta d = \text{GeodesicDistance}(P_{local}, P_{global})$$
+### 2. Landing Detection
+* **Logic:** `Vertical Speed < -400 fpm`
+* **Context:** Must be within **15km** of the airport.
+* **Feature:** Uses **Calculated VSI**. If the transponder reports `0` vertical speed but the altitude is dropping over time, the system calculates the rate manually to catch the landing.
 
-* **Green State:** $\Delta d < 200m$ (Normal GPS error margin).
-* **Red State (Alert):** $\Delta d > 2.0km$ (Hard Alert).
-    * *Meaning:* The local receiver is seeing a plane in a significantly different location than the rest of the world, indicating a potential local GPS spoofing attack or severe timing desynchronization.
+### 3. Takeoff Detection
+* **Logic:** `Vertical Speed > 500 fpm` AND `Speed > 100 kts`
+* **Context:** High energy state indicating departure.
+
+### 4. Aborted Takeoff (RTO)
+* **Logic:**
+    1.  System tracks a plane accelerating to **>80 kts** (High Energy Roll).
+    2.  Plane suddenly slows to **<20 kts** while still on the ground (<500ft).
+* **Result:** Triggers a **CRITICAL ALERT** (Red) on the dashboard.
+
+---
+
+## 🧬 Data Fusion (Self-Healing)
+The system is designed to handle incomplete ADS-B data packets.
+
+* **Missing Callsign?** The tracker checks the database history (last 15 minutes) to see if the callsign was heard previously. If not, it falls back to the **ICAO Hex** code so the plane is still visible.
+* **Missing Squawk?** Similar to callsigns, the system hunts through local and global history layers to find the transponder code if it drops out of the live feed.
