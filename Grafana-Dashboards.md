@@ -64,7 +64,7 @@ The system categorizes traffic into four distinct states based on kinematics:
 | **TAXIING** |   | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
 | **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. This is also called "Cancelled Takoff" and will trigger a separate alert.|
 
-* **Weather:** Fetch local METAR data from EFHK.
+**Weather:** Pulls local METAR data from EFHK.
 
 ---
 
