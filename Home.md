@@ -13,8 +13,8 @@ Welcome to the documentation for the **Central Brain**, a distributed sensor fus
 ## 🧠 2. Logic Engines & Intelligence
 The system runs three Python-based microservices to analyze traffic in real-time.
 
-* **[Logic Engine: Runway Tracker](https://github.com/rwiren/central-brain/wiki/Logic-Engine:-Runway-Tracker)** - **(NEW v1.4)** Virtual Air Traffic Controller. Detects Landing, Takeoff, Taxiing, and Aborts using Physics & Vector logic.
-* **[Logic Engines and Intelligence](https://github.com/rwiren/central-brain/wiki/Logic-Engines-and-Intelligence)** - Overview of the Spoof Detector and Physics Guard algorithms.
+* **[Logic Engine: Runway Tracker](https://github.com/rwiren/central-brain/wiki/Logic-Engines-and-Intelligence)** - Virtual Air Traffic Controller. Detects Landing, Takeoff, Taxiing, and Aborts using Physics & Vector logic.
+
 
 ---
 
