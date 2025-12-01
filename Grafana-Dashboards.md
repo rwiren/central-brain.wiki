@@ -10,6 +10,53 @@ To prevent operator information overload, the visualization strategy follows a s
 
 ---
 
+# 📊 Grafana Dashboards
+
+The **Central Command Dashboard** is the primary interface for the ADS-B sensor network. It fuses real-time signal data with logic-derived events to provide a "Air Traffic Control" style view of the airspace.
+
+[![Central Command v1.4](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.jpg)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.jpg)
+*(Snapshot: v1.4.0 / 2025-12-01)*
+
+---
+
+## ✈️ The Live Runway Panel (FIDS)
+This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
+
+### Event Classification
+The system categorizes traffic into four distinct states based on kinematics:
+
+| Event | Icon | Condition |
+| :--- | :--- | :--- |
+| **LANDING** | 🛬 | Aircraft is descending (>400 fpm) and aligned with a runway threshold. |
+| **TAKEOFF** | 🛫 | Aircraft is climbing (>500 fpm) and accelerating (>100 kts) from a runway. |
+| **TAXIING** | 🚕 | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
+| **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. |
+
+### Runway Logic
+The system uses **Vector Mathematics** to assign a specific runway ID to each event.
+* **15 / 33:** Calculated based on headings 150° / 330° (±30° tolerance).
+* **22 / 04:** Calculated based on headings 220° / 040° (±30° tolerance).
+* **GND:** Used when the aircraft is taxiing and heading is irrelevant.
+
+---
+
+## 🌍 Live Traffic Map
+* **Data Source:** Real-time `local_aircraft_state` from the RTL-SDR receiver.
+* **Features:**
+    * **Dark Mode Geometry:** High-contrast overlay for night-ops visibility.
+    * **Live Trails:** Visualizes the approach path vectors.
+    * **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
+
+## 🛡️ Security & Integrity
+* **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
+* **Physics Guard:** (Background) Validates that no aircraft violates kinematic laws (e.g., Mach > 0.95 speed breaches).
+
+## ⚙️ System Health
+* **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
+* **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
+* **Message Rate:** The "Pulse" of the RF environment (msg/sec).
+
+
 ## 1. 🦅 Central Command (C2) Dashboard
 **Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
 **Target Audience:** Security Analyst / Operator.
@@ -19,6 +66,7 @@ To prevent operator information overload, the visualization strategy follows a s
 
 [![Central Command Dashboard v0.9](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_2025-11-30.jpg)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_2025-11-30.jpg)
 *> **Click the image above to view full size.** (Snapshot: v0.9.0-beta / 2025-11-30)*
+
 
 ### 🧠 Logic Deep Dive: Key Quadrants
 
