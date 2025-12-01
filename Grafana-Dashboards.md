@@ -47,7 +47,6 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 
 * **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
-* **Message Rate:** The "Pulse" of the RF environment (msg/sec).
 
 #### **C. Live Runway Logic (FIDS) (Center Band)**
 A dynamic Flight Information Display System powered by the `runway-tracker` service.
