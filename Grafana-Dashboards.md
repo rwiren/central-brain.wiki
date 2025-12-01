@@ -29,7 +29,7 @@ The system categorizes traffic into four distinct states based on kinematics:
 | :--- | :--- | :--- |
 | **LANDING** | 🛬 | Aircraft is descending (>400 fpm) and aligned with a runway threshold. |
 | **TAKEOFF** | 🛫 | Aircraft is climbing (>500 fpm) and accelerating (>100 kts) from a runway. |
-| **TAXIING** | 🚕 | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
+| **TAXIING** |   | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
 | **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. |
 
 ### Runway Logic
