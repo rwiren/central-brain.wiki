@@ -15,11 +15,9 @@ To prevent operator information overload, the visualization strategy follows a s
 
 The **Central Command Dashboard** is the primary interface for the ADS-B sensor network. It fuses real-time signal data with logic-derived events to provide a "Air Traffic Control" style view of the airspace.
 
-**Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
-
-**Target Audience:** Security Analyst / Operator.
-
-**Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
+* **Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
+* **Target Audience:** Security Analyst / Operator.
+* **Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
 
 [![Central Command v1.4](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)
 *(Snapshot: v1.4.0 / 2025-12-01)*
@@ -30,8 +28,7 @@ The **Central Command Dashboard** is the primary interface for the ADS-B sensor 
 
 #### **A. 🌍 Live Air Traffic Map (Top Left)**
 The geospatial core of the system.
-* **Data Source:** Local `readsb` receiver + OpenSky Network correlation.
-* **Data Source:** Real-time `local_aircraft_state` from the RTL-SDR receiver.
+* **Data Source:** Real-time from the local RTL-SDR receiver + OpenSky Network correlation.
 * **Visualization:** Dark-mode Leaflet map plotting real-time aircraft positions.
 * **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
 * **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
@@ -39,14 +36,15 @@ The geospatial core of the system.
 #### **B. ⚙️ System Health & Telemetry (Top Right)**
 A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Architecture:** Push-based telemetry using `Telegraf`.
-    * **Central-Brain:** The RPi5 Server (Local).
-    * **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
+* **Central-Brain:** The RPi5 Server (Local).
+* **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
 * **Status Indicators:**
-    * **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
-    * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
-
+* **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
+* **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
 * **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
+
+
 
 #### **C. Live Runway Logic (FIDS) (Center Band)**
 A dynamic Flight Information Display System powered by the `runway-tracker` service.
