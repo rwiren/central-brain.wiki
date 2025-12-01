@@ -19,6 +19,8 @@ The **Central Command Dashboard** is the primary interface for the ADS-B sensor 
 * **Target Audience:** Security Analyst / Operator.
 * **Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
 
+> **Operational Question:** "Can we trust the system?"
+
 [![Central Command v1.4](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)
 *(Snapshot: v1.4.0 / 2025-12-01)*
 
@@ -86,9 +88,9 @@ The "Blue Team" defense layer powered by the `spoof-detector` container (`watchd
 ---
 
 ## 2. 🛠 Infrastructure & Diagnostics Dashboard
-**Purpose:** Deep-dive hardware telemetry, signal physics, and root-cause analysis.
-**Target Audience:** Systems Engineer / Sysadmin.
-**Design Philosophy:** "Glass Cockpit." Dense time-series data for trend analysis.
+* **Purpose:** Deep-dive hardware telemetry, signal physics, and root-cause analysis.
+* **Target Audience:** Systems Engineer / Sysadmin.
+* **Design Philosophy:** "Glass Cockpit." Dense time-series data for trend analysis.
 
 > **Operational Question:** "Why is the system degraded?"
 
