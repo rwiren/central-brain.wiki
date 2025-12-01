@@ -34,7 +34,7 @@ We authenticate our defenses by simulating attacks.
 
 ---
 
-### 📐 End-to-End System Architecture
+## 📐 5. End-to-End System Architecture
 
 [![Mermaid Complex Diagram](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)
 
