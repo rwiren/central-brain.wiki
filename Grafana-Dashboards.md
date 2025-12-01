@@ -11,11 +11,14 @@ To prevent operator information overload, the visualization strategy follows a s
 
 # 📊 Grafana Dashboards
 
+## 1. 🦅 Central Command Dashboard
+
 The **Central Command Dashboard** is the primary interface for the ADS-B sensor network. It fuses real-time signal data with logic-derived events to provide a "Air Traffic Control" style view of the airspace.
 
-## 1. 🦅 Central Command (C2) Dashboard
 **Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
+
 **Target Audience:** Security Analyst / Operator.
+
 **Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
 
 [![Central Command v1.4](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_v1.4.0.png)
