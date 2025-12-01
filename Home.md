@@ -15,7 +15,8 @@ Welcome to the documentation for the **Central Brain**, a distributed sensor fus
 
 * **[Logic Engine: Spoofing and Physics](https://github.com/rwiren/central-brain/wiki/Logic-Engines)** - Logic behind Spoofing and Physics Detection.
 
-* **[MLAT-Verification](https://github.com/rwiren/central-brain/wiki/MLAT-Verification)** - Multilateration explained (2D / 3D).
+* **[MLAT Verification & TDoA Physics](https://github.com/rwiren/central-brain/wiki/MLAT-Verification)** - Multilateration explained (2D / 3D).
+
 
 ---
 
