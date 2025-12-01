@@ -3,20 +3,18 @@
 Welcome to the documentation for the **Central Brain**, a distributed sensor fusion platform designed to detect GPS spoofing, monitor airspace integrity, and visualize airport operations in real-time.
 
 ---
-
 ## 📚 1. Documentation & Guides
-* **[Hardware Build Guide](https://github.com/rwiren/central-brain/wiki/Hardware-Build-Guide)** - Component selection, assembly, and Precision Timing (PPS).
-* **[Data Schema Reference](https://github.com/rwiren/central-brain/wiki/Data-Schema-Reference)** - InfluxDB measurements (`local_aircraft_state` vs `global_aircraft_state`) and unit definitions.
-* **[MLAT / TDoA](https://github.com/rwiren/central-brain/wiki/MLAT-TDoA)** - Theory behind Time Difference of Arrival and clock synchronization.
+* **[Hardware Setup](https://github.com/rwiren/central-brain/wiki/Hardware-Setup)** - Component selection, assembly, and Precision Timing (PPS).
+* **[Data Schema](https://github.com/rwiren/central-brain/wiki/Data-Schema)** - InfluxDB measurements (`local_aircraft_state` vs `global_aircraft_state`) and unit definitions.
+* **[Grafana Dashboards](https://github.com/rwiren/central-brain/wiki/Grafana-Dashboards)** - Deep dive into the Central Command (C2) interface.
 
 ---
 
 ## 🧠 2. Logic Engines & Intelligence
 The system runs three Python-based microservices to analyze traffic in real-time.
 
-* **[Runway Tracker (FIDS)](https://github.com/rwiren/central-brain/wiki/Logic-Engine:-Runway-Tracker)** - **(NEW v1.4)** Virtual Air Traffic Controller. Detects Landing, Takeoff, Taxiing, and Aborts using Physics & Vector logic.
-* **[Deep Logic & Theory](https://github.com/rwiren/central-brain/wiki/Deep-Logic-&-Theory)** - The math behind the Euclidean distance checks and geofencing algorithms.
-* **[Spoof Detector](https://github.com/rwiren/central-brain/wiki/Deep-Logic-&-Theory#spoofing-detection)** - Validates GPS integrity by cross-referencing local data against the OpenSky Network.
+* **[Logic Engine: Runway Tracker](https://github.com/rwiren/central-brain/wiki/Logic-Engine:-Runway-Tracker)** - **(NEW v1.4)** Virtual Air Traffic Controller. Detects Landing, Takeoff, Taxiing, and Aborts using Physics & Vector logic.
+* **[Logic Engines and Intelligence](https://github.com/rwiren/central-brain/wiki/Logic-Engines-and-Intelligence)** - Overview of the Spoof Detector and Physics Guard algorithms.
 
 ---
 
