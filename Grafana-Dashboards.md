@@ -15,7 +15,7 @@ To prevent operator information overload, the visualization strategy follows a s
 
 The **Central Command Dashboard** is the primary interface for the ADS-B sensor network. It fuses real-time signal data with logic-derived events to provide a "Air Traffic Control" style view of the airspace.
 
-* **Purpose:** High-level situational awareness, airspace security, and "Go/No-Go" status.
+* **Purpose:** High-level situational awareness, airspace security, and "OK/Not-OK" status.
 * **Target Audience:** Security Analyst / Operator.
 * **Design Philosophy:** "Heads-Up Display" (HUD). High contrast, dark mode, large metrics, minimal noise.
 
