@@ -34,11 +34,24 @@ The geospatial core of the system.
 * **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
 * **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
 
+### **B. ⚙️ System Health & Telemetry (Top Right)**
+A "Traffic Light" status monitor for the distributed hardware fleet.
+* **Architecture:** Push-based telemetry using `Telegraf`.
+    * **Central-Brain:** The RPi5 Server (Local).
+    * **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
+* **Status Indicators:**
+    * **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
+    * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
 
-## ✈️ The Live Runway Panel (FIDS)
+* **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
+* **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
+* **Message Rate:** The "Pulse" of the RF environment (msg/sec).
+
+
+### **T. ✈️ The Live Runway Panel (FIDS)**
 This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
 
-### Event Classification
+### **E. Event Classification**
 The system categorizes traffic into four distinct states based on kinematics:
 
 | Event | Icon | Condition |
@@ -48,7 +61,7 @@ The system categorizes traffic into four distinct states based on kinematics:
 | **TAXIING** |   | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
 | **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. This is also called "Cancelled Takoff" and will trigger a separate alert.|
 
-### Runway Logic
+### **R. Runway Logic**
 The system uses **Vector Mathematics** to assign a specific runway ID to each event.
 * **15 / 33:** Calculated based on headings 150° / 330° (±30° tolerance).
 * **22 / 04:** Calculated based on headings 220° / 040° (±30° tolerance).
@@ -62,24 +75,14 @@ The system uses **Vector Mathematics** to assign a specific runway ID to each ev
 * **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
 * **Physics Guard:** (Background) Validates that no aircraft violates kinematic laws (e.g., Mach > 0.95 speed breaches).
 
-## ⚙️ System Health
-* **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
-* **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
-* **Message Rate:** The "Pulse" of the RF environment (msg/sec).
+
 
 
 ### 🧠 Logic Deep Dive: Key Quadrants
 
 
 
-#### **B. System Health & Telemetry (Top Right)**
-A "Traffic Light" status monitor for the distributed hardware fleet.
-* **Architecture:** Push-based telemetry using `Telegraf`.
-    * **Central-Brain:** The RPi5 Server (Local).
-    * **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
-* **Status Indicators:**
-    * **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
-    * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
+
 
 #### **C. Live Runway Logic (FIDS) (Center Band)**
 A dynamic Flight Information Display System powered by the `runway-tracker` service.
