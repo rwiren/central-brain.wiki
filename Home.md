@@ -1,42 +1,38 @@
-# 🧠 Central Brain Wiki
+# 🦅 Central Brain: ADS-B Security & Intelligence
 
-Welcome to the technical documentation for the **Secure Skies / Central Brain** project. This wiki contains detailed reference materials, mathematical theory, and hardware guides that complement the main repository.
-
-### 1. [Hardware Build Guide](Hardware-Setup)
-
-* Component Selection & Assembly
-* Architecture: RPi 4 Sensor Node vs RPi 5 Central Brain
+Welcome to the documentation for the **Central Brain**, a distributed sensor fusion platform designed to detect GPS spoofing, monitor airspace integrity, and visualize airport operations in real-time.
 
 ---
 
-#### ⏱️ Precision Timing Module (The "Heartbeat")
-Status: 🟢 Arrived :-)
-
-To enable the high-precision MLAT calculations for this setup, I´m upgrading the primary Sensor Node with RTK-grade GNSS hardware and using [PPS](https://en.wikipedia.org/wiki/Pulse-per-second_signal) over gpio bypasses standard USB latency issues.
-
----
-
-### 2. [Deep Logic & Theory](Logic-Engines)
-* **Spoofing Detection:** The math behind Euclidean distance checks.
-* **Physics Guard:** Mach number calculations and vertical rate limits.
-* **Runway Geofencing:** Polygon definitions for EFHK runways.
-
-### 3. [Data Schema Reference](Data-Schema)
-* **InfluxDB Structure:** Full breakdown of `local_aircraft_state` vs `global_aircraft_state`.
-* **Field Dictionaries:** Type definitions and unit conversions (Knots vs Meters/sec).
-
-### 4. [Dashboards & Visualization](Grafana-Dashboards)
-* **Panel Explanations:** How to interpret the "Signal Noise Floor" vs "Active Targets".
-* **JSON Models:** Importable dashboard configurations.
-* **Alerting Rules:** How visual thresholds (Green/Red) are triggered.
-* **[Red Team Suite](https://github.com/rwiren/central-brain/wiki//Tools:-Red-Team-Suite)**
-
-### 5. [MLAT / TDoA](MLAT-Verification)
-* **Concept:** Time Difference of Arrival explained.
-* **Synchronization:** How we sync clocks between nodes.
-* **[Cool :-) Network Planner Tools](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
+## 📚 1. Documentation & Guides
+* **[Hardware Build Guide](https://github.com/rwiren/central-brain/wiki/Hardware-Build-Guide)** - Component selection, assembly, and Precision Timing (PPS).
+* **[Data Schema Reference](https://github.com/rwiren/central-brain/wiki/Data-Schema-Reference)** - InfluxDB measurements (`local_aircraft_state` vs `global_aircraft_state`) and unit definitions.
+* **[MLAT / TDoA](https://github.com/rwiren/central-brain/wiki/MLAT-TDoA)** - Theory behind Time Difference of Arrival and clock synchronization.
 
 ---
 
-### 🆘 Troubleshooting
-TBA
+## 🧠 2. Logic Engines & Intelligence
+The system runs three Python-based microservices to analyze traffic in real-time.
+
+* **[Runway Tracker (FIDS)](https://github.com/rwiren/central-brain/wiki/Logic-Engine:-Runway-Tracker)** - **(NEW v1.4)** Virtual Air Traffic Controller. Detects Landing, Takeoff, Taxiing, and Aborts using Physics & Vector logic.
+* **[Deep Logic & Theory](https://github.com/rwiren/central-brain/wiki/Deep-Logic-&-Theory)** - The math behind the Euclidean distance checks and geofencing algorithms.
+* **[Spoof Detector](https://github.com/rwiren/central-brain/wiki/Deep-Logic-&-Theory#spoofing-detection)** - Validates GPS integrity by cross-referencing local data against the OpenSky Network.
+
+---
+
+## 📊 3. Visualization
+* **[Grafana Dashboards](https://github.com/rwiren/central-brain/wiki/Grafana-Dashboards)** - Deep dive into the Central Command (C2) interface and the new Live Runway panel.
+* **[Reference: Squawk Codes](https://github.com/rwiren/central-brain/wiki/Reference:-Squawk-Codes)** - Guide to transponder codes (7700 Emergency, 7500 Hijack, etc).
+
+---
+
+## 🛡️ 4. Tools & Red Team
+We authenticate our defenses by simulating attacks.
+
+* **[Tools: Red Team Suite](https://github.com/rwiren/central-brain/wiki/Tools:-Red-Team-Suite)** - Scripts to inject fake GPS spoofing and hypersonic targets (`physics_test.py`).
+* **[Tools: Network Planner](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)** - Utility for calculating optimal MLAT receiver placement.
+
+---
+
+## 📐 Architecture Overview
+[![System Data Flow](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)](https://github.com/rwiren/central-brain/wiki/System-Visualization-&-Logic-Architecture)
