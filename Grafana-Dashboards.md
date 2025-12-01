@@ -156,7 +156,7 @@ This container manages the Software Defined Radio (SDR) hardware and data ingest
 The system hosts a local GeoJSON gazetteer to provide airport context on the Grafana Command Center maps. This ensures critical landmark data is available even in offline/air-gapped scenarios.
 
 ### Local Airport Database
-**Endpoint:** `http://<central-brain-ip>:3000/public/gazetteer/airports.geojson`
-**Format:** Standard GeoJSON (`FeatureCollection`)
+* **Endpoint:** `http://<central-brain-ip>:3000/public/gazetteer/airports.geojson`
+* **Format:** Standard GeoJSON (`FeatureCollection`)
 
 This file contains the precise coordinates and metadata for major global airports, including the primary operating base **EFHK (Helsinki-Vantaa)**.
