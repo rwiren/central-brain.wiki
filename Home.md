@@ -36,3 +36,8 @@ We authenticate our defenses by simulating attacks.
 
 [![Mermaid Complex Diagram](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/mermaid_complex_diagram-2.png)
 
+---
+
+### 🆘 Troubleshooting
+TBA
+
