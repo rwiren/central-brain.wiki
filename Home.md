@@ -59,6 +59,35 @@ The core processing unit for data fusion and analysis.
 * **Output:** **Grafana** renders the [Command Dashboard](https://github.com/rwiren/central-brain/wiki/Grafana-Dashboards) while critical alerts are published to **MQTT**.
 * **Red Team:** The **Spoof Simulator** validates defense logic by injecting synthetic attack vectors into the datastore.
 
+
+### 📐 End-to-End System Architecture
+
+This diagram illustrates the complete data lifecycle within the **Central Brain** ecosystem, detailing how raw RF signals are transformed into actionable security intelligence across a distributed multi-node architecture.
+
+#### **1. The Sensing Layer (Node 1: RPi4 Sensor)**
+The remote physical interface responsible for raw signal acquisition. It is designed to be lightweight and stateless to minimize maintenance at the edge.
+* **Signal Path:** A high-gain antenna captures **1090MHz** ADS-B signals, which are demodulated by an **RTL-SDR** dongle and decoded into digital frames by the `Readsb Feeder`.
+* **Precision Timing:** Utilizes a **GNSS / RTK** module to provide high-precision **PPS (Pulse Per Second)** timestamping, which is essential for future Multilateration (MLAT) calculations.
+* **Health Telemetry:** A `Telegraf Agent` sidecar monitors CPU temperature, load, and disk usage, pushing metrics downstream to the central database to ensure sensor uptime.
+
+#### **2. The Central Brain (Node 2: RPi5 Server)**
+The core processing unit where data fusion, storage, and advanced analysis occur.
+* **Ingestion & Aggregation:**
+    * **Readsb Aggregator:** Receives the raw TCP stream from remote sensors and converts it into a normalized JSON API for internal microservices.
+    * **External Truth:** The `fr24-poller` and `adsb-feeders` services fetch global reference data from **FlightRadar24** and **OpenSky Network** via HTTPS. This "Truth Data" provides the baseline for spoofing detection.
+* **Data Lake (InfluxDB):** The central persistence layer. It stores all local positions, global references, system health metrics, and security alerts for real-time querying and historical analysis.
+* **Logic Engines:** A suite of independent Python microservices that analyze the data stream in real-time:
+    * **Runway Tracker (FIDS):** Acts as a virtual ATC. It uses **Vector Logic** (Heading alignment) to assign runways and a **Ground Clamp** physics filter to distinguish between Landing, Takeoff, and Taxiing events.
+    * **Spoof Detector:** Validates signal integrity by cross-referencing the *Local Sensor* view against the *External Reference* view. If the spatial drift exceeds **2.0 km**, it triggers a `GPS SPOOFING DETECTED` alert.
+    * **Physics Guard:** Monitors kinematic integrity, flagging impossible maneuvers (e.g., speeds > **Mach 0.95** or vertical rates > **6000 fpm**).
+
+#### **3. The Action Layer**
+The system's output interfaces for operators and automated response systems.
+* **Visualization:** **Grafana** queries InfluxDB to render the **Central Command (C2) Dashboard**, providing a unified view of airspace traffic, security alerts, and sensor health.
+* **Alerting:** Critical security events (Spoofing, Physics Violations) are published to the local **MQTT Broker** (`aviation/alerts`) for immediate notification or downstream automation.
+* **Red Team Tools:** The **Spoof Simulator** validates the defense logic by injecting synthetic attack vectors (fake GPS data) directly into the datastore to ensure the watchdog services are active and responding correctly.
+
+
 ---
 
 ### 🆘 Troubleshooting
