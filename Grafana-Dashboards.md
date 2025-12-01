@@ -64,9 +64,6 @@ The system uses **Vector Mathematics** to assign a specific runway ID to each ev
 
 > **Operational Question:** "Is the airspace secure, and is the sensor grid trustworthy?"
 
-[![Central Command Dashboard v0.9](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_2025-11-30.jpg)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/central_dashboard_2025-11-30.jpg)
-*> **Click the image above to view full size.** (Snapshot: v0.9.0-beta / 2025-11-30)*
-
 
 ### 🧠 Logic Deep Dive: Key Quadrants
 
