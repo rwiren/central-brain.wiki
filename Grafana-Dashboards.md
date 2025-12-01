@@ -33,7 +33,7 @@ The geospatial core of the system.
 * **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
 * **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
 
----
+
 
 #### **B. ⚙️ System Health & Telemetry (Top Right)**
 A "Traffic Light" status monitor for the distributed hardware fleet.
@@ -46,7 +46,7 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
 * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~26 msg/s).
 
----
+
 
 #### **C. ✈️ Live Runway Logic (FIDS) (Center Band)**
 This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
@@ -69,9 +69,6 @@ The system categorizes traffic into four distinct states based on kinematics:
 
 
 **Weather:** Pulls local METAR data from EFHK. Script currently in `system-observer/` folder. 
-
-
----
 
 
 #### **D. 🛡️  Security & Spoof Detection (Bottom)**
