@@ -4,7 +4,7 @@ This section details the deterministic algorithms and theoretical thresholds use
 
 ## 1. Security Engine: Hybrid Verification (Spoofing Detection)
 
-The primary Tier 1 security check mitigates the "Single Point of Failure" vulnerability inherent in standalone ADS-B receivers. [cite_start]It relies on the **Hybrid Surveillance Architecture**, comparing the high-frequency, low-latency local stream (RPi 4) against a validated, aggregated global baseline (OpenSky Network)[cite: 4, 6].
+The primary Tier 1 security check mitigates the "Single Point of Failure" vulnerability inherent in standalone ADS-B receivers. [cite_start]It relies on the **Hybrid Surveillance Architecture**, comparing the high-frequency, low-latency local stream (RPi 4) against a validated, aggregated global baseline (OpenSky Network).
 
 ### Theoretical Basis: Geodesic Discrepancy
 To detect GNSS spoofing (where an aircraft reports a false position) or "Ghost Target" injection, the system calculates the distance between the locally received coordinates ($Lat_{local}, Lon_{local}$) and the global truth source ($Lat_{truth}, Lon_{truth}$) for the identical ICAO 24-bit address.
@@ -20,7 +20,7 @@ Where $\phi$ is latitude, $\lambda$ is longitude, and $R$ is the Earth's radius 
 
 ### Operational Logic
 * **Trigger:** A **SPOOF_ALERT** is generated if the calculated geodesic distance $d$ exceeds the discrepancy threshold.
-* [cite_start]**Threshold:** $> 1.0 \text{ NM}$ (approx $1.85 \text{ km}$)[cite: 121].
+* **Threshold:** $> 1.0 \text{ NM}$ (approx $1.85 \text{ km}$).
 * **Rationale:** This threshold accounts for minor variances in GPS sensor precision and network latency between the two data paths while flagging significant deviations indicative of a targeted attack.
 
 ---
@@ -30,11 +30,11 @@ Where $\phi$ is latitude, $\lambda$ is longitude, and $R$ is the Earth's radius 
 This engine filters out data that violates the fundamental laws of physics or the performance envelopes of commercial airframes. It serves as a sanity check against "teleportation" attacks or corrupted data packets.
 
 ### Preprocessing: EWMA Filtering
-Raw ADS-B rate-of-change metrics (Vertical Speed, Acceleration) suffer from quantization noise. [cite_start]Before logic checks are applied, the system stabilizes these values using an **Exponentially Weighted Moving Average (EWMA)** filter[cite: 33].
+Raw ADS-B rate-of-change metrics (Vertical Speed, Acceleration) suffer from quantization noise. [cite_start]Before logic checks are applied, the system stabilizes these values using an **Exponentially Weighted Moving Average (EWMA)** filter.
 
 $$S_t = \alpha Y_t + (1 - \alpha) S_{t-1}$$
 
-Where $\alpha$ determines the responsiveness to new data. [cite_start]This prevents momentary sensor spikes from triggering false operational alerts[cite: 30].
+Where $\alpha$ determines the responsiveness to new data. [cite_start]This prevents momentary sensor spikes from triggering false operational alerts.
 
 ### A. Mach Number Breach
 Commercial airliners in the approach phase cannot sustain supersonic flight.
@@ -44,7 +44,7 @@ Commercial airliners in the approach phase cannot sustain supersonic flight.
 
 ### B. Vertical Phase Plausibility
 * **Logic:** Checks for rates of climb/descent that exceed structural or powerplant capabilities.
-* [cite_start]**Threshold:** Vertical Speed ($VS$) $> 15,000 \text{ ft/min}$[cite: 117].
+* **Threshold:** Vertical Speed ($VS$) $> 15,000 \text{ ft/min}$.
 * **Alert:** **KINETIC_VIOLATION**. This specifically filters out "teleportation" spoofing where an attacker instantaneously shifts an aircraft's altitude.
 
 ---
@@ -54,25 +54,25 @@ Commercial airliners in the approach phase cannot sustain supersonic flight.
 This engine analyzes the *intent* of the aircraft by monitoring specific kinematic signatures associated with critical flight phases near EFHK.
 
 ### A. Go-Around (Missed Approach) Detection
-[cite_start]A Go-Around (GA) is defined by a rapid reversal of the vertical flight phase during the final approach[cite: 44].
+A Go-Around (GA) is defined by a rapid reversal of the vertical flight phase during the final approach.
 
 
 **Detection Logic (Tripartite Check):**
-1.  [cite_start]**Monitoring Envelope:** The aircraft must be within the critical landing corridor[cite: 54, 57].
+1.  **Monitoring Envelope:** The aircraft must be within the critical landing corridor.
     * Altitude $< 5000 \text{ ft}$ MSL.
     * Lateral Distance $< 4 \text{ NM}$ from runway threshold.
 2.  **Phase Reversal:** The EWMA-filtered Vertical Speed must transition from negative (descent) to positive (climb).
-    * [cite_start]Threshold: $VS > +500 \text{ ft/min}$[cite: 63].
-3.  [cite_start]**Sustained Criteria:** To filter out turbulence, the climb must be sustained for $>50\%$ of data points over a 15-second window[cite: 65].
+    * Threshold: $VS > +500 \text{ ft/min}$.
+3.  **Sustained Criteria:** To filter out turbulence, the climb must be sustained for $>50\%$ of data points over a 15-second window.
 
 ### B. Rejected Takeoff (RTO) Detection
-An RTO is a high-energy abort on the runway. [cite_start]Detection distinguishes genuine emergency braking from routine taxi stops using a "Severe Deceleration" signature[cite: 79].
+An RTO is a high-energy abort on the runway. Detection distinguishes genuine emergency braking from routine taxi stops using a "Severe Deceleration" signature.
 
 **Detection Logic:**
-1.  [cite_start]**Ground Confirmation:** The `Air/Ground` status bit must be `Surface` ($GBS=1$) continuously[cite: 84].
-2.  [cite_start]**Energy State:** Ground Speed must exceed takeoff roll initiation speed ($GS > 60 \text{ kts}$)[cite: 87].
+1.  **Ground Confirmation:** The `Air/Ground` status bit must be `Surface` ($GBS=1$) continuously.
+2.  **Energy State:** Ground Speed must exceed takeoff roll initiation speed ($GS > 60 \text{ kts}$).
 3.  **Deceleration Signature:** A braking force exceeding standard operational limits.
-    * [cite_start]Threshold: Horizontal Acceleration $a_h \le -3.2 \text{ ft/s}^2$ (approx $-0.1g$)[cite: 91].
+    *Threshold: Horizontal Acceleration $a_h \le -3.2 \text{ ft/s}^2$ (approx $-0.1g$).
 
 ---
 
@@ -82,7 +82,7 @@ This module defines safety perimeters around critical infrastructure to detect u
 
 
 ### EFHK Polygon Definitions
-[cite_start]The system uses the **Ray Casting Algorithm** (Point-in-Polygon) to determine if a coordinate pair falls within the exclusion zones of Helsinki-Vantaa's three runways[cite: 17]:
+The system uses the **Ray Casting Algorithm** (Point-in-Polygon) to determine if a coordinate pair falls within the exclusion zones of Helsinki-Vantaa's three runways:
 
 * **Runway 04L/22R (3,500m):** Primary landing runway.
 * **Runway 04R/22L (3,060m):** Parallel operations.
