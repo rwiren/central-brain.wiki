@@ -49,10 +49,6 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
 
 * **The Logic:** The backend calculates vector, altitude, and speed relative to the specific geofence of EFHK (Helsinki Vantaa) runways.
-* **Visualization:**
-    * **Event Icons:** 🛬 (`landing`) vs 🛫 (`takeoff`).
-    * **Runway Coloring:** Distinct colors for Runway 15 (Arrivals) vs Runway 22R (Departures).
-    * **Value:** Instant situational awareness of airport operations without needing to interpret raw map dots.
 
 The system uses **Vector Mathematics** to assign a specific runway ID to each event.
 * **15 / 33:** Calculated based on headings 150° / 330° (±30° tolerance).
@@ -67,6 +63,8 @@ The system categorizes traffic into four distinct states based on kinematics:
 | **TAKEOFF** | 🛫 | Aircraft is climbing (>500 fpm) and accelerating (>100 kts) from a runway. |
 | **TAXIING** |   | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
 | **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. This is also called "Cancelled Takoff" and will trigger a separate alert.|
+
+* **Weather:** Fetch local METAR data from EFHK.
 
 ---
 
