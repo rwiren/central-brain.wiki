@@ -12,7 +12,7 @@ The core intelligence of the tracker is its ability to assign a specific **Runwa
 
 The system uses a **±30° Cone of Tolerance** to lock a plane to a runway vector.
 
-[![Runway Alignment Logic (Click to enlarge)](assets/runway_alignment.png)](https://github.com/rwiren/central-brain/blob/main/assets/runway_alignment.png?raw=true)
+[![Runway Alignment Logic (Click to enlarge)](https://github.com/rwiren/central-brain/blob/main/assets/runway_alignment.png)](https://github.com/rwiren/central-brain/blob/main/assets/runway_alignment.png?raw=true)
 
 ### 🔢 Runway Assignment Table
 
