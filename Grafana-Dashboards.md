@@ -26,7 +26,9 @@ The **Central Command Dashboard** is the primary interface for the ADS-B sensor 
 
 ---
 
-### **A. 🌍 Live Air Traffic Map (Top Left)**
+### 🧠 Logic Deep Dive: Key Quadrants
+
+#### **A. 🌍 Live Air Traffic Map (Top Left)**
 The geospatial core of the system.
 * **Data Source:** Local `readsb` receiver + OpenSky Network correlation.
 * **Data Source:** Real-time `local_aircraft_state` from the RTL-SDR receiver.
@@ -34,7 +36,7 @@ The geospatial core of the system.
 * **Tactical Value:** Provides immediate visual confirmation of coverage range and tracking fidelity.
 * **Metadata:** Displays Callsign (e.g., `FIN79K`) directly on the map.
 
-### **B. ⚙️ System Health & Telemetry (Top Right)**
+#### **B. ⚙️ System Health & Telemetry (Top Right)**
 A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Architecture:** Push-based telemetry using `Telegraf`.
     * **Central-Brain:** The RPi5 Server (Local).
@@ -47,11 +49,24 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
 * **Message Rate:** The "Pulse" of the RF environment (msg/sec).
 
+#### **C. Live Runway Logic (FIDS) (Center Band)**
+A dynamic Flight Information Display System powered by the `runway-tracker` service.
+* **The Logic:** The backend calculates vector, altitude, and speed relative to the specific geofence of EFHK (Helsinki Vantaa) runways.
+* **Visualization:**
+    * **Event Icons:** 🛬 (`landing`) vs 🛫 (`takeoff`).
+    * **Runway Coloring:** Distinct colors for Runway 15 (Arrivals) vs Runway 22R (Departures).
+    * **Value:** Instant situational awareness of airport operations without needing to interpret raw map dots.
 
-### **T. ✈️ The Live Runway Panel (FIDS)**
+The system uses **Vector Mathematics** to assign a specific runway ID to each event.
+* **15 / 33:** Calculated based on headings 150° / 330° (±30° tolerance).
+* **22 / 04:** Calculated based on headings 220° / 040° (±30° tolerance).
+* **GND:** Used when the aircraft is taxiing and heading is irrelevant.
+
+
+#### **T. ✈️ The Live Runway Panel (FIDS)**
 This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
 
-### **E. Event Classification**
+#### **E. Event Classification**
 The system categorizes traffic into four distinct states based on kinematics:
 
 | Event | Icon | Condition |
@@ -61,36 +76,18 @@ The system categorizes traffic into four distinct states based on kinematics:
 | **TAXIING** |   | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
 | **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. This is also called "Cancelled Takoff" and will trigger a separate alert.|
 
-### **R. Runway Logic**
-The system uses **Vector Mathematics** to assign a specific runway ID to each event.
-* **15 / 33:** Calculated based on headings 150° / 330° (±30° tolerance).
-* **22 / 04:** Calculated based on headings 220° / 040° (±30° tolerance).
-* **GND:** Used when the aircraft is taxiing and heading is irrelevant.
+
 
 ---
 
 
 
-## 🛡️ Security & Integrity
+### 🛡️ Security & Integrity
 * **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
 * **Physics Guard:** (Background) Validates that no aircraft violates kinematic laws (e.g., Mach > 0.95 speed breaches).
 
 
 
-
-### 🧠 Logic Deep Dive: Key Quadrants
-
-
-
-
-
-#### **C. Live Runway Logic (FIDS) (Center Band)**
-A dynamic Flight Information Display System powered by the `runway-tracker` service.
-* **The Logic:** The backend calculates vector, altitude, and speed relative to the specific geofence of EFHK (Helsinki Vantaa) runways.
-* **Visualization:**
-    * **Event Icons:** 🛬 (`landing`) vs 🛫 (`takeoff`).
-    * **Runway Coloring:** Distinct colors for Runway 15 (Arrivals) vs Runway 22R (Departures).
-    * **Value:** Instant situational awareness of airport operations without needing to interpret raw map dots.
 
 #### **D. Security & Spoof Detection (Bottom)**
 The "Red Team" defense layer powered by the `spoof-detector` container (`watchdog.py`).
