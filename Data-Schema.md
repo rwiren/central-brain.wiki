@@ -151,3 +151,7 @@ FROM "local_aircraft_state", "global_aircraft_state"
 WHERE time > now() - 30m GROUP BY time(1m)
 ```
 
+**3. Analyze Receiver Range vs. Signal Strength:**
+```sql
+SELECT mean("signal_db") FROM "local_performance" WHERE "strong_signals" > 5
+```
