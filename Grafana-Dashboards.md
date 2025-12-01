@@ -42,7 +42,7 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 * **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
 * **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
 * **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
-* **Total Alert Count:** Total Count of Alerts, for example "spoofed", currently simulated values. 
+* **Total Alert Count:** Total Count of Alerts, last hour, currently simulated values only. 
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
 * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~26 msg/s).
 
