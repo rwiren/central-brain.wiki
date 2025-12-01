@@ -38,12 +38,10 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Architecture:** Push-based telemetry using `Telegraf`.
 * **Central-Brain:** The RPi5 Server (Local).
 * **RPi4-Sensor:** The Remote Sensor Node (Pushes data over LAN).
-* **Status Indicators:**
-* **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
-* **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
 * **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
+* **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
-
+* **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
 
 
 #### **C. Live Runway Logic (FIDS) (Center Band)**
