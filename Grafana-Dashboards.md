@@ -41,7 +41,7 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Uptime:** Monitors the stability of both the Central Brain (RPi5) and the Remote Sensor (RPi4).
 * **CPU/Temp:** Green/Orange/Red thresholds prevent thermal throttling surprises.
 * **Efficiency:** Measures the percentage of locally tracked aircraft vs. total airspace traffic.
-* **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~50 msg/s).
+* **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~26 msg/s).
 
 
 #### **C. Live Runway Logic (FIDS) (Center Band)**
