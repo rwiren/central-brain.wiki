@@ -79,7 +79,7 @@ The system categorizes traffic into four distinct states based on kinematics:
 
 #### **D. 🛡️  Security & Spoof Detection (Bottom)**
 The "Blue Team" defense layer powered by the `spoof-detector` container (`watchdog.py`).
-* **The Logic:** Compares **Local Sensor Data** against **Global Truth Data** (OpenSky/FR24) every 15 seconds.
+* **The Logic:** Compares **Local Sensor Data** against **Global "Truth" / Reference Data** (OpenSky/FR24) every 15 seconds.
 * **Graph:** Plots the "Drift Distance" (Delta in km).
     * **Red Line/Fill:** **ADS-B/GPS Spoofing Detected.** The graph fills red when the drift exceeds **2.0 km**, visually screaming "Danger" to the operator.
 * **Alert Log:** A tabular history of specific ICAO tags that triggered security rules.
