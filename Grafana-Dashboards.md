@@ -45,8 +45,9 @@ A "Traffic Light" status monitor for the distributed hardware fleet.
 * **Message Rate:** Tracks the global volume of ADS-B frames processed per second (e.g., ~26 msg/s).
 
 
-#### **C. Live Runway Logic (FIDS) (Center Band)**
-A dynamic Flight Information Display System powered by the `runway-tracker` service.
+#### **C. ✈️ Live Runway Logic (FIDS) (Center Band)**
+This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
+
 * **The Logic:** The backend calculates vector, altitude, and speed relative to the specific geofence of EFHK (Helsinki Vantaa) runways.
 * **Visualization:**
     * **Event Icons:** 🛬 (`landing`) vs 🛫 (`takeoff`).
@@ -58,11 +59,6 @@ The system uses **Vector Mathematics** to assign a specific runway ID to each ev
 * **22 / 04:** Calculated based on headings 220° / 040° (±30° tolerance).
 * **GND:** Used when the aircraft is taxiing and heading is irrelevant.
 
-
-#### **T. ✈️ The Live Runway Panel (FIDS)**
-This panel acts as an intelligent **Flight Information Display System**. Unlike raw data tables, this view is filtered by a Python logic engine (`runway-tracker`) that applies physics rules to determine aircraft intent.
-
-#### **E. Event Classification**
 The system categorizes traffic into four distinct states based on kinematics:
 
 | Event | Icon | Condition |
@@ -72,26 +68,18 @@ The system categorizes traffic into four distinct states based on kinematics:
 | **TAXIING** |   | Aircraft is on the ground (<100 ft), moving slowly (5-60 kts), with stable vertical speed. |
 | **ABORT** | 🚨 | **Critical Event.** Aircraft accelerated to takeoff speed (>80 kts) but stopped before becoming airborne. This is also called "Cancelled Takoff" and will trigger a separate alert.|
 
-
-
 ---
 
-
-
-### 🛡️ Security & Integrity
-* **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
-* **Physics Guard:** (Background) Validates that no aircraft violates kinematic laws (e.g., Mach > 0.95 speed breaches).
-
-
-
-
-#### **D. Security & Spoof Detection (Bottom)**
+#### **D. 🛡️  Security & Spoof Detection (Bottom)**
 The "Red Team" defense layer powered by the `spoof-detector` container (`watchdog.py`).
 * **The Logic:** Compares **Local Sensor Data** against **Global Truth Data** (OpenSky/FR24) every 15 seconds.
 * **Graph:** Plots the "Drift Distance" (Delta in km).
     * **Green Line (Flat):** Normal operation. Local sensor matches global truth.
     * **Red Spike/Fill:** **GPS Spoofing Detected.** The graph fills red when the drift exceeds **2.0 km**, visually screaming "Danger" to the operator.
 * **Alert Log:** A tabular history of specific ICAO tags that triggered security rules.
+
+* **Spoof Detection:** Monitors the GPS position drift between the Local Sensor and the Global OpenSky Network. Spikes >2km trigger an alert.
+* **Physics Guard:** (Background) Validates that no aircraft violates kinematic laws (e.g., Mach > 0.95 speed breaches).
 
 **🛡️ Simulation Note:** The critical alert state (red spike) visible in the screenshot above was generated using the project's Red Team utility: `tools/spoof_simulator.py`. This tool injects synthetic, conflicting telemetry into the datastore to validate the watchdog's detection thresholds and end-to-end alert pipeline.
 * **[Spoof Simulator tool](https://github.com/rwiren/central-brain/wiki/Tools:-Spoof-Simulator)**
