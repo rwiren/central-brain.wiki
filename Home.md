@@ -6,7 +6,6 @@ Welcome to the documentation for the **Central Brain**, a distributed sensor fus
 ## 📚 1. Documentation & Guides
 * **[Hardware Setup](https://github.com/rwiren/central-brain/wiki/Hardware-Setup)** - Component selection, assembly, and Precision Timing (PPS).
 * **[Data Schema](https://github.com/rwiren/central-brain/wiki/Data-Schema)** - InfluxDB measurements (`local_aircraft_state` vs `global_aircraft_state`) and unit definitions.
-* **[Squawk Codes](https://github.com/rwiren/central-brain/wiki/Reference:-Squawk-Codes)** - Reference: Squawk codes.
 
 ---
 
