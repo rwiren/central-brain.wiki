@@ -72,7 +72,7 @@ The system categorizes traffic into four distinct states based on kinematics:
 
 
 #### **D. 🛡️  Security & Spoof Detection (Bottom)**
-The "Red Team" defense layer powered by the `spoof-detector` container (`watchdog.py`).
+The "Blue Team" defense layer powered by the `spoof-detector` container (`watchdog.py`).
 * **The Logic:** Compares **Local Sensor Data** against **Global Truth Data** (OpenSky/FR24) every 15 seconds.
 * **Graph:** Plots the "Drift Distance" (Delta in km).
     * **Green Line (Flat):** Normal operation. Local sensor matches global truth.
