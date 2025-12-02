@@ -79,7 +79,7 @@ To maximize reliability, we compare the outputs of both models simultaneously ag
 ![Model Comparison](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/evaluations/comparison_models_LEGACY.png)
 
 
-## 🔬 Model Selection: The "Architecture Battle"
+## 4. Model Selection: The "Architecture Battle"
 
 To determine the optimal model for Edge Deployment (Raspberry Pi 5), we conducted a head-to-head battle between a standard **LSTM** (Long Short-Term Memory) and a **GRU** (Gated Recurrent Unit).
 
