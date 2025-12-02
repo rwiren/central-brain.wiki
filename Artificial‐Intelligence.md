@@ -107,6 +107,25 @@ Even though our training laptop (M4 Max) can handle the LSTM easily, we selected
 2.  **Latency:** When tracking 200+ targets simultaneously in a busy airspace (e.g., HEL/EFHK), that 25% savings translates to lower latency, ensuring alerts are generated in real-time.
 3.  **Thermal Management:** The RPi5 acts as a central node for various environments. A lighter model generates less heat, preventing CPU throttling during summer operations and more resources to perform other tasks as well.
 
+---
+
+## 📉 Phase 4: Deep Learning & Convergence Test
+We performed an overnight "Deep Training" session (Run ID: `20251202-065402`) on the Apple M4 Max (2000 Epochs, 4 hours) to see if the LSTM simply needed more time to converge.
+
+### Results
+| Model | Short Training (30 Epochs) | Deep Training (2000 Epochs) | Insight |
+| :--- | :--- | :--- | :--- |
+| **GRU** | `0.000002` | `0.000003` | **Converged Immediately.** 4 hours of extra training yielded no benefit. High efficiency confirmed. |
+| **LSTM** | `0.000031` | `0.000020` | **Improved, but flawed.** Error reduced by 35%, but the "Overshoot/Panic" behavior during maneuvers persisted. |
+| **Autoencoder** | `0.000331` | `0.000264` | **Improved.** The definition of "Normalcy" tightened by ~20%. |
+
+### Final Decision
+The **GRU (Gated Recurrent Unit)** is confirmed as the production model for the Central Brain.
+1.  It learns the physics of flight almost instantly (high efficiency).
+2.  It remains stable during sudden maneuvers (unlike the LSTM).
+3.  It is computationally cheaper for the Raspberry Pi 5.
+
+![Deep Learning Battle](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/evaluations/battle_lstm_vs_gru_20251202-065402.png)
 
 ---
 
