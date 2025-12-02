@@ -73,8 +73,5 @@ The system's output interfaces for operators and automated response systems.
 ### 🆘 Troubleshooting
 TBA
 
----
 
-### 🆘 Troubleshooting
-TBA
 
