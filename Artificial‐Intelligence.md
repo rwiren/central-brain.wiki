@@ -110,7 +110,7 @@ Even though our training laptop (M4 Max) can handle the LSTM easily, we selected
 ---
 
 ## 📉 Phase 5: Deep Learning & Convergence Test
-We performed an overnight "Deep Training" session (Run ID: `20251202-065402`) on the Apple M4 Max (2000 Epochs, 4 hours) to see if the LSTM simply needed more time to converge.
+We performed an overnight "Deep Training" session (Run ID: `20251202-065402`) on the Apple M4 Max (2000 Epochs, 3:59:04 ~4 hours) to see if the LSTM simply needed more time to converge.
 
 ### Results
 | Model | Short Training (30 Epochs) | Deep Training (2000 Epochs) | Insight |
