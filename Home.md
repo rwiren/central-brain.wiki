@@ -63,6 +63,15 @@ The system's output interfaces for operators and automated response systems.
 * **Alerting:** Critical security events (Spoofing, Physics Violations) are published to the local **MQTT Broker** (`aviation/alerts`) for immediate notification or downstream automation.
 * **Red Team Tools:** The **Spoof Simulator** validates the defense logic by injecting synthetic attack vectors (fake GPS data) directly into the datastore to ensure the watchdog services are active and responding correctly.
 
+---
+
+## 🤖 6. Artificial Intelligence & ML
+* **[AI Research & Models](https://github.com/rwiren/central-brain/wiki/Artificial-Intelligence)** - Deep learning for anomaly detection. Details on the Dual-Model architecture (LSTM Trajectory Prediction + Autoencoder Reconstruction) running on the Apple Silicon training pipeline and RPi5 inference edge.
+
+---
+
+### 🆘 Troubleshooting
+TBA
 
 ---
 
