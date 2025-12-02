@@ -93,16 +93,35 @@ The "Blue Team" defense layer powered by the `spoof-detector` container (`watchd
 
 ## 2. 🛠 Infrastructure & Diagnostics Dashboard
 * **Purpose:** Deep-dive hardware telemetry, signal physics, and root-cause analysis.
-* **Target Audience:** Systems Engineer / Sysadmin.
-* **Design Philosophy:** "Glass Cockpit." Dense time-series data for trend analysis.
+* **Target Audience:** Systems Engineer / RF Specialist.
+* **Design Philosophy:** "Glass Cockpit." Dense time-series data for trend analysis and hardware validation.
 
-> **Operational Question:** "Why is the system degraded?"
+> **Operational Question:** "Is the hardware performing optimally?"
+
+[![Infrastructure Dashboard v2.1](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/infrastructure_v2.1.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/infrastructure_v2.1.png)
+*(Snapshot: v2.1.0 / 2025-12-02 showing new RF telemetry)*
+
+### 📡 New Feature: RF Performance Monitoring (v2.1.0)
+To validate the installation of **1090MHz Bandpass Filters** and **High-Gain Antennas**, the dashboard now includes a dedicated RF Telemetry row powered by the `adsb-logger` service.
+
+#### **A. RSSI Monitor (Signal Quality)**
+* **Query:** `SELECT mean("avg_rssi") FROM "adsb_stats"`
+* **Visualization:** Smooth time-series with a gradient fill.
+* **Interpretation:**
+    * **-40dB to -30dB (Yellow):** Weak signal or high noise floor.
+    * **-25dB to -15dB (Green/Blue):** **Ideal Operating Range.** This "Sweet Spot" indicates the filter is successfully crushing background noise (GSM/LTE interference) while preserving the ADS-B signal.
+    * **>-5dB (Purple):** Signal saturation/clipping (Gain too high).
+
+#### **B. Max Range (Antenna Performance)**
+* **Query:** `SELECT max("max_range_km") FROM "adsb_stats"`
+* **Visualization:** Area chart plotting the furthest aircraft detected in each 10s window.
+* **Value:** Provides immediate visual proof of antenna upgrades (e.g., verifying a jump from 150km to 300km after installing a 60cm antenna).
+
+---
 
 ### 🛰 Feature Spotlight: Adaptive GPS Integrity Monitoring
 
 The system features a **Self-Healing Visualization Logic** designed to handle the variable nature of GNSS reception. It monitors the U-Blox chipset state and automatically switches data sources/queries to prevent "No Data" gaps during signal fades.
-
-The dashboard below captures a real-world test event showing the transition between three critical hardware states:
 
 ![GPS Integrity State Transitions](https://github.com/rwiren/central-brain/blob/main/assets/gps_fix_status.jpg?raw=true)
 
@@ -122,34 +141,11 @@ The dashboard below captures a real-world test event showing the transition betw
 * **The Problem:** In this state, U-Blox chipsets often stop calculating precise error statistics (EPX/EPY) to save bandwidth, causing standard dashboards to show "No Data."
 * **The Solution:** The dashboard automatically falls back to monitoring **Raw Satellite Count** (`uSat`) and **Basic Error** (`eph`) from the `gps_data` table. This ensures the operator still has visibility into the *degradation* rather than seeing a blank screen.
 
+### 📥 Download Dashboard
+You can replicate this exact visualization setup by importing the JSON model below:
+* **[Infrastructure_Dashboard_v2.1.json](https://github.com/rwiren/central-brain/blob/main/dashboards/Infrastructure_Dashboard_v2.1.json)**
+
 ---
-
-## ⚙️ Backend Logic Engines
-
-The visual layer is powered by a distributed microservices architecture running on **BalenaOS**.
-
-### 1. `spoof-detector` (Container: `spoof-detector`)
-**Source File:** `watchdog.py`
-This is the analytical "Brain" of the operation. It performs real-time data validation by cross-referencing local sensors against global datasets.
-
-* **Input:** Polls **InfluxDB** every 15 seconds to fetch:
-    1.  **Truth Data:** `global_aircraft_state` (derived from OpenSky Network/FR24 API).
-    2.  **Local Data:** `aircraft` (derived from the local `readsb` receiver).
-* **Algorithm:**
-    * Matches aircraft by ICAO hex code.
-    * Calculates the **Haversine Distance** (Great Circle) between the *Local Report* and the *Network Report*.
-* **Trigger:** If the spatial delta exceeds **2.0 km**, it logs a critical alert ("GPS SPOOFING DETECTED") to InfluxDB (`security_alerts`) and publishes a JSON payload to the local **MQTT** broker (`aviation/alerts`).
-
-### 2. `runway-tracker` (Container: `runway-tracker`)
-**Source File:** `src/main.py`
-* **Function:** Monitors aircraft vectors relative to airport geometry.
-* **Output:** Generates `runway_events` in InfluxDB, populating the FIDS table with simple, readable status updates (Landing/Takeoff).
-
-### 3. `adsb-feeders` (Container: `adsb-feeders`)
-**Source:** `readsb` / `dump1090-fa`
-This container manages the Software Defined Radio (SDR) hardware and data ingestion pipeline.
-* **Function:** Demodulates 1090MHz RF signals from the USB receiver.
-* **Optimization:** Configured with adaptive gain control to maximize range without introducing noise floor distortion, feeding the "Signal Strength" and "Message Rate" panels in the Central dashboard.
 
 # 🌍 Geospatial Data Assets
 
