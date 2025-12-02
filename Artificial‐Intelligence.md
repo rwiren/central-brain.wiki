@@ -84,7 +84,7 @@ To maximize reliability, we compare the outputs of both models simultaneously ag
 To determine the optimal model for Edge Deployment (Raspberry Pi 5), we conducted a head-to-head battle between a standard **LSTM** (Long Short-Term Memory) and a **GRU** (Gated Recurrent Unit).
 
 ### A. The Hypothesis
-While we train on a high-power Apple M4 Max, the inference happens on a Raspberry Pi that is already busy decoding RF signals (`readsb`) and writing databases (`InfluxDB`). We tested whether the mathematically simpler GRU could match the accuracy of the heavier LSTM.
+While we train on a high-power Apple M4 Max, the inference happens on a Raspberry Pi that is already busy running several scripts and writing databases (`InfluxDB`). We tested whether the mathematically simpler GRU could match the accuracy of the heavier LSTM.
 
 ### B. The Results
 The GRU outperformed the LSTM by an order of magnitude in accuracy, while being significantly lighter.
@@ -105,7 +105,7 @@ Even though our training laptop (M4 Max) can handle the LSTM easily, we selected
 
 1.  **Math Efficiency:** An LSTM has 4 "gates" (Input, Forget, Output, Cell) requiring 4 matrix multiplications per data point. The GRU has only 3 gates. This results in **~25% fewer calculations per second**, freeing up CPU cycles for the software defined radio.
 2.  **Latency:** When tracking 200+ targets simultaneously in a busy airspace (e.g., HEL/EFHK), that 25% savings translates to lower latency, ensuring alerts are generated in real-time.
-3.  **Thermal Management:** The RPi5 acts as a sensor node in various environments. A lighter model generates less heat, preventing CPU throttling during summer operations.
+3.  **Thermal Management:** The RPi5 acts as a central node for various environments. A lighter model generates less heat, preventing CPU throttling during summer operations and more resources to perform other tasks as well.
 
 
 ---
