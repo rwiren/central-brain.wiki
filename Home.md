@@ -66,7 +66,7 @@ The system's output interfaces for operators and automated response systems.
 ---
 
 ## 🤖 6. Artificial Intelligence & ML
-* **[AI Research & Models](https://github.com/rwiren/central-brain/wiki/Artificial-Intelligence)** - Deep learning for anomaly detection. Details on the Dual-Model architecture (LSTM Trajectory Prediction + Autoencoder Reconstruction) running on the Apple Silicon training pipeline and RPi5 inference edge.
+* **[AI Research & Models](https://github.com/rwiren/central-brain/wiki/Artificial%E2%80%90Intelligence)** - Deep learning for anomaly detection. Details on the Dual-Model architecture (LSTM Trajectory Prediction + Autoencoder Reconstruction) running on the Apple Silicon training pipeline and RPi5 inference edge.
 
 ---
 
