@@ -62,7 +62,25 @@ We employ two distinct neural network architectures to cross-verify anomalies.
 
 ---
 
-## 3. Operational Deployment
+## 3. Model Performance & Evaluation
+After training (Run ID: `LEGACY`), we evaluated the models against a hold-out test set (last 20% of the timeline) to verify their "Physics Consistency."
+
+### A. Predictive Accuracy vs. Anomaly Thresholds
+We analyze the LSTM's ability to navigate (Lat/Lon) and the Autoencoder's ability to quantify "Normalcy."
+
+| **Trajectory Prediction (LSTM)** | **Anomaly Threshold (Autoencoder)** |
+| :--- | :--- |
+| ![LSTM Trajectory](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/evaluations/lstm_trajectory_LEGACY.png) | ![AE Distribution](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/evaluations/autoencoder_distribution_LEGACY.png) |
+| **Analysis:** The LSTM (Red) tracks the Actual flight path (Blue) with high precision. Deviations are negligible, confirming the model has learned the physics of turns and velocity. | **Analysis:** The reconstruction error histogram follows a standard distribution. The **95th Percentile (Red Line)** is established as the "Tripwire." Any flight scoring to the right of this line is flagged as **Spoofed**. |
+
+### B. The "Model Battle" (Physics Consistency)
+To maximize reliability, we compare the outputs of both models simultaneously against reality. The visual below proves that the Autoencoder (Green) understands the physics of the flight just as well as the Predictive LSTM (Red).
+
+![Model Comparison](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/evaluations/comparison_models_LEGACY.png)
+
+---
+
+## 4. Operational Deployment
 * **Training Pipeline:**
     * `fetch_training_data.py`: Harvests time-series from InfluxDB.
     * `train_models.py`: Trains models using TensorFlow/Metal on High-Performance Workstation.
