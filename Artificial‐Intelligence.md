@@ -1,8 +1,8 @@
 # 🧠 Artificial Intelligence & Machine Learning
 
-**Project:** Secure Skies (ADS-B Anomaly Detection)
-**Status:** Model Training (Phase 3)
-**Hardware:** Training on Apple Silicon (M4 Max), Inference on Edge (RPi 5).
+* **Project:** Secure Skies (ADS-B Anomaly Detection)
+* **Status:** Model Training (Phase 3)
+* **Hardware:** Training on Apple Silicon (M4 Max), Inference on Edge (RPi 5).
 
 The Central Brain utilizes a **Dual-Model Architecture** to detect GPS spoofing attacks that are subtle enough to bypass standard kinematic filters (e.g., "smooth" spoofing).
 
