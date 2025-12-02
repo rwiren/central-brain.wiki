@@ -70,37 +70,6 @@ The system's output interfaces for operators and automated response systems.
 
 ---
 
-## 🔬 Model Selection: The "Architecture Battle"
-
-To determine the optimal model for Edge Deployment (Raspberry Pi 5), we conducted a head-to-head battle between a standard **LSTM** (Long Short-Term Memory) and a **GRU** (Gated Recurrent Unit).
-
-### 1. The Hypothesis
-While we train on a high-power Apple M4 Max, the inference happens on a Raspberry Pi that is already busy decoding RF signals (`readsb`) and writing databases (`InfluxDB`). We tested whether the mathematically simpler GRU could match the accuracy of the heavier LSTM.
-
-### 2. The Results
-The GRU outperformed the LSTM by an order of magnitude in accuracy, while being significantly lighter.
-
-| Metric | LSTM (Standard) | GRU (RPi Optimized) | Result |
-| :--- | :--- | :--- | :--- |
-| **MSE (Error)** | `0.000031` | **`0.000002`** | **15x Improvement** |
-| **MAE (Absolute)** | `0.002878` | **`0.000587`** | **Precise Tracking** |
-| **Behavior** | Showed bias/offset during stable flight and panic during deceleration. | Tracked physics (inertia/momentum) near perfectly. | **Stable** |
-
-### 3. Visual Proof
-In the chart below, notice how the **LSTM (Red)** hallucinates the altitude (offset by ~800ft) and spikes during speed changes. The **GRU (Blue)** tracks the Actual path (Black) almost pixel-perfectly.
-
-![Architecture Battle](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/evaluations/battle_lstm_vs_gru_20251202-062217.png)
-
-### 4. Engineering Decision: Why GRU for RPi5?
-Even though our training laptop (M4 Max) can handle the LSTM easily, we selected the **GRU** for the Raspberry Pi for three operational reasons:
-
-1.  **Math Efficiency:** An LSTM has 4 "gates" (Input, Forget, Output, Cell) requiring 4 matrix multiplications per data point. The GRU has only 3 gates. This results in **~25% fewer calculations per second**, freeing up CPU cycles for the software defined radio.
-2.  **Latency:** When tracking 200+ targets simultaneously in a busy airspace (e.g., HEL/EFHK), that 25% savings translates to lower latency, ensuring alerts are generated in real-time.
-3.  **Thermal Management:** The RPi5 acts as a sensor node in various environments. A lighter model generates less heat, preventing CPU throttling during summer operations.
-
-
----
-
 ### 🆘 Troubleshooting
 TBA
 
