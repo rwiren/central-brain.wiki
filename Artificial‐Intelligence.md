@@ -1,8 +1,8 @@
 # 🧠 Artificial Intelligence & Machine Learning
 
-* **Project:** Secure Skies (ADS-B Anomaly Detection)
-* **Status:** Model Training (Phase 3)
-* **Hardware:** Training on Apple Silicon (M4 Max), Inference on Edge (RPi 5).
+**Project:** Secure Skies (ADS-B Anomaly Detection)
+**Status:** Model Training (Phase 3)
+**Hardware:** Training on Apple Silicon (M4 Max), Inference on Edge (RPi 5).
 
 The Central Brain utilizes a **Dual-Model Architecture** to detect GPS spoofing attacks that are subtle enough to bypass standard kinematic filters (e.g., "smooth" spoofing).
 
@@ -17,30 +17,29 @@ Before training, we performed a deep audit of the dataset to validate its suitab
 * **Volume:** **562,884** validated flight vectors
 * **Unique Aircraft:** 333 distinct airframes
 
-### A. Flight Physics Validation (Correlation)
-We analyzed the correlation between key kinematic features to ensure the data reflects real-world physics.
+### A. Spatial & Temporal Scope
+We first verified that the sensor data covers the intended operational area and reflects realistic traffic patterns.
 
-![Feature Correlation Matrix](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/05_correlation_matrix.png)
+| **Spatial Coverage (Map)** | **Traffic Volume (Time)** |
+| :--- | :--- |
+| ![Spatial Map](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/01_spatial_coverage.png) | ![Traffic Volume](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/03_traffic_volume.png) |
+| **Analysis:** The sensor provides high-density coverage of the Helsinki-Vantaa (EFHK) approach corridors and the HEL-ARN flight path. | **Analysis:** Distinct diurnal cycles are visible (peaks at 07:00 and 17:00), confirming the dataset captures a realistic operational rhythm. |
 
-* **Finding:** Strong positive correlation (**0.53**) between `alt_baro_ft` (Altitude) and `gs_knots` (Ground Speed). This aligns with aerodynamic principles: aircraft fly faster at higher altitudes due to lower air density.
-* **AI Implication:** An anomaly detection model can learn this relationship. A target flying at **200 ft** but moving at **500 kts** will immediately stand out as a statistical outlier.
+### B. Flight Physics Validation
+We analyzed the kinematic properties of the targets to ensure they obey aerodynamic laws.
 
-### B. Sequence Continuity (Trajectory)
+| **Flight Envelope (Alt vs Speed)** | **Correlation Matrix** |
+| :--- | :--- |
+| ![Flight Envelope](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/02_flight_envelope.png) | ![Correlation](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/05_correlation_matrix.png) |
+| **Analysis:** The data shows a clear linear relationship between Altitude and Ground Speed, consistent with standard flight profiles. Ground traffic (0ft) is clustered at <40kts. | **Analysis:** Strong positive correlation (**0.53**) between Altitude and Speed. The model learns this relationship; a target at **200 ft** moving at **500 kts** will trigger an anomaly. |
+
+### C. Sequence Continuity & Quality
 For **LSTM (Long Short-Term Memory)** models to work, we need continuous, unbroken chains of data.
 
-![Single Flight Trajectory](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/06_single_trajectory.png)
-
-* **Blue Line:** Altitude | **Red Line:** Speed
-* **Analysis:** The plot shows a smooth, continuous takeoff profile without signal gaps.
-* **Verdict:** The sensor tracks targets consistently enough to build valid 10-second sliding windows for sequence training.
-
-### C. Data Completeness (Heatmap)
-We mapped missing data across the entire dataset to identify sensor blind spots.
-
-![Missing Data Heatmap](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/04_missing_data_heatmap.png)
-
-* **Purple:** Valid Data | **Yellow:** Missing
-* **Finding:** Core physics columns (`lat`, `lon`, `alt`, `speed`) show near-100% completeness. Metadata fields (`icao`, `squawk`) show intermittent gaps, justifying our decision to focus the AI purely on **Physics** rather than Metadata.
+| **Single Trajectory (Sequence)** | **Missing Data (Heatmap)** |
+| :--- | :--- |
+| ![Trajectory](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/06_single_trajectory.png) | ![Missing Data](https://raw.githubusercontent.com/rwiren/central-brain/main/ai-research/analysis/04_missing_data_heatmap.png) |
+| **Analysis:** The blue (Alt) and red (Speed) lines show a smooth, continuous takeoff profile without signal gaps, validating the use of 10s sliding windows. | **Analysis:** Core physics columns (`lat`, `lon`, `alt`) show near-100% completeness (purple). Metadata fields show gaps (yellow), justifying the decision to focus AI purely on Physics. |
 
 ---
 
