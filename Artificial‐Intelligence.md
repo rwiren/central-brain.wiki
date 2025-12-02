@@ -109,7 +109,7 @@ Even though our training laptop (M4 Max) can handle the LSTM easily, we selected
 
 ---
 
-## 📉 Phase 4: Deep Learning & Convergence Test
+## 📉 Phase 5: Deep Learning & Convergence Test
 We performed an overnight "Deep Training" session (Run ID: `20251202-065402`) on the Apple M4 Max (2000 Epochs, 4 hours) to see if the LSTM simply needed more time to converge.
 
 ### Results
@@ -129,7 +129,7 @@ The **GRU (Gated Recurrent Unit)** is confirmed as the production model for the 
 
 ---
 
-## 4. Operational Deployment
+## 6. Operational Deployment
 * **Training Pipeline:**
     * `fetch_training_data.py`: Harvests time-series from InfluxDB.
     * `train_models.py`: Trains models using TensorFlow/Metal on High-Performance Workstation.
