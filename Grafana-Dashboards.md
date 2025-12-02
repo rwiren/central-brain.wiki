@@ -99,6 +99,9 @@ The "Blue Team" defense layer powered by the `spoof-detector` container (`watchd
 > **Operational Question:** "Is the hardware performing optimally?"
 
 [![Infrastructure Dashboard v2.2](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/infrastructure_v2.2.png)](https://raw.githubusercontent.com/rwiren/central-brain/main/assets/infrastructure_v2.2.png)
+
+https://github.com/rwiren/central-brain/blob/main/assets/infrastructure_v2.2.png
+
 *(Snapshot: v2.2.0 / 2025-12-02 showing new RF telemetry)*
 
 ### 📡 New Feature: RF Performance Monitoring (v2.1.0)
