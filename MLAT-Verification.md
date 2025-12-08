@@ -53,3 +53,5 @@ With 4 stations, we calculate the geometric altitude independently.
 Want to visualize this geometry? I´ve built an interactive tool that lets you test your own receiver locations and see the "Truth Box" they create.
 
 👉 **[Launch the Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
+
+**[FR24 take on MLAT](https://www.flightradar24.com/blog/aviation-explainer-series/how-flightradar24-uses-mlat-to-counter-gps-jamming/)**
