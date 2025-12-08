@@ -54,4 +54,4 @@ Want to visualize this geometry? I´ve built an interactive tool that lets you t
 
 👉 **[Launch the Network Planner Tool](https://github.com/rwiren/central-brain/wiki/Tools:-Network-Planner)**
 
-**[FR24 take on MLAT](https://www.flightradar24.com/blog/aviation-explainer-series/how-flightradar24-uses-mlat-to-counter-gps-jamming/)**
+**[How Flightradar24 uses MLAT to counter GPS jamming](https://www.flightradar24.com/blog/aviation-explainer-series/how-flightradar24-uses-mlat-to-counter-gps-jamming/)**
